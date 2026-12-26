@@ -14,13 +14,19 @@ if [[ -n "$CATALOG" ]]; then
 fi
 
 # keep sitemap lastmod, OG card date and footer snapshot in sync with products.json
-read -r ISO DATE_LABEL DATE_SHORT COUNT <<<"$(python3 - <<'PY'
+IFS=$'\t' read -r ISO DATE_LABEL DATE_SHORT COUNT <<<"$(python3 - <<'PY'
 import json
 d = json.load(open('products.json'))
-print(d.get('updated_iso','')[:10] or '2026-12-27', '"' + (d.get('updated_label') or '') + '"', '"' + (d.get('updated_short') or '') + '"', d['count'])
+print('\t'.join([
+    d.get('updated_iso', '')[:10] or '2026-12-27',
+    d.get('updated_label') or '',
+    d.get('updated_short') or 'Jan 1, 2000',
+    str(d['count']),
+]))
 PY
 )"
-DATE_LABEL="${DATE_LABEL//\"/}"; DATE_SHORT="${DATE_SHORT//\"/}"
+
+echo "snapshot: $ISO | $DATE_LABEL | count $COUNT"
 
 python3 - "$ISO" <<'PY'
 import pathlib, re, sys
