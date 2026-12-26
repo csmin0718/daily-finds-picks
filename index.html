@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Finds Picks — 24-Hour Amazon Best Sellers &amp; Practical Everyday Finds</title>
+<meta name="description" content="Daily Finds Picks curates the 24-hour Amazon Best Sellers into one clean, mobile-friendly list — practical everyday finds in electronics, home, office, health and outdoors, each linked straight to Amazon. No prices quoted here: tap through to check the current price on Amazon.">
+<link rel="canonical" href="https://csmin0718.github.io/daily-finds-picks/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#151412">
+<meta name="author" content="Daily Finds Picks">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daily Finds Picks">
+<meta property="og:title" content="Daily Finds Picks — 24-Hour Amazon Best Sellers &amp; Practical Everyday Finds">
+<meta property="og:description" content="A clean daily edit of Amazon Best Sellers: practical finds in electronics, home, office, health and outdoors — every product page verified, every link straight to Amazon.">
+<meta property="og:url" content="https://csmin0718.github.io/daily-finds-picks/">
+<meta property="og:image" content="https://csmin0718.github.io/daily-finds-picks/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Daily Finds Picks — 24-Hour Amazon Best Sellers &amp; Practical Everyday Finds">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Daily Finds Picks — 24-Hour Amazon Best Sellers &amp; Practical Everyday Finds">
+<meta name="twitter:description" content="A clean daily edit of Amazon Best Sellers: practical finds in electronics, home, office, health and outdoors — every product page verified, every link straight to Amazon.">
+<meta name="twitter:image" content="https://csmin0718.github.io/daily-finds-picks/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Daily Finds Picks",
+  "alternateName": "Daily Finds Picks — 24-Hour Amazon Best Sellers",
+  "url": "https://csmin0718.github.io/daily-finds-picks/",
+  "description": "A clean daily edit of Amazon Best Sellers: practical everyday finds in electronics, computers, home, office, health and outdoors, linked straight to Amazon.",
+  "inLanguage": "en",
+  "publisher": { "@type": "Organization", "name": "Daily Finds Picks", "url": "https://csmin0718.github.io/daily-finds-picks/" }
+}
+</script>
+
+<style>
+/* ============================================================
+   Daily Finds Picks — warm editorial shopping hub
+   Ink · Ivory · Amber
+   ============================================================ */
+:root{
+  --bg:#FAF8F4; --surface:#FFFFFF; --sand:#F3EDE3; --sand-2:#F7F2EA; --sand-line:#E6DCCB;
+  --ink:#151412; --ink-2:#36332E; --muted:#6A655D; --faint:#958F86;
+  --line:#EAE4DA; --line-2:#DDD5C7;
+  --amber:#C2570C; --amber-2:#E07A2B; --amber-hi:#F0A35E; --amber-soft:#FCEFE1; --amber-line:#F1D5B8;
+  --gold:#E9A41B;
+  --maxw:1140px; --radius:18px;
+  --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+img,svg{display:block; max-width:100%}
+a{color:inherit}
+button{font-family:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 18px}
+@media(min-width:720px){ .wrap{padding:0 28px} }
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+.skip{position:absolute; left:-999px; top:8px; z-index:200; background:#fff; color:var(--ink); padding:10px 14px; border-radius:10px; font-weight:600}
+.skip:focus{left:12px}
+
+/* ---------- category color tokens ---------- */
+.cat-electronics{--c:#1F5FD6; --cs:#EAF1FE; --cb:#C5D8FA}
+.cat-computers-and-accessories{--c:#6B2FD1; --cs:#F1EBFE; --cb:#D9CBF8}
+.cat-home-and-kitchen{--c:#C2410C; --cs:#FDEEE3; --cb:#F5D0B8}
+.cat-office-products{--c:#0E766E; --cs:#E3F5F2; --cb:#BEE6E0}
+.cat-health-and-household{--c:#15803D; --cs:#E8F6EC; --cb:#C2E5CB}
+.cat-sports-and-outdoors{--c:#BE185D; --cs:#FCE8F1; --cb:#F5C5DA}
+
+/* ---------- hero ---------- */
+.hero{position:relative; overflow:hidden; background:#141311; color:#F7F3EC; padding:20px 0 42px}
+.hero::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(640px 360px at 90% -12%, rgba(224,122,43,.42), rgba(224,122,43,0) 70%),
+    radial-gradient(520px 320px at -4% 118%, rgba(224,122,43,.14), rgba(0,0,0,0) 70%);
+}
+.hero .wrap{position:relative}
+.topnav{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:34px}
+.brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:#fff; min-width:0}
+.brand-mark{width:36px; height:36px; flex:0 0 36px}
+.brand-name{font-family:var(--serif); font-size:19px; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
+.brand-name em{font-style:normal; color:var(--amber-hi)}
+.topnav-updated{font-size:12.5px; font-weight:600; letter-spacing:.02em; color:#CFC7B9; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); padding:6px 12px; border-radius:999px; white-space:nowrap}
+@media(max-width:520px){
+  .brand-mark{width:32px; height:32px; flex-basis:32px}
+  .brand-name{font-size:17px}
+  .topnav-updated{font-size:11px; padding:5px 9px; letter-spacing:0}
+}
+.hero-kicker{display:inline-flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--amber-hi); margin-bottom:16px}
+.hero-kicker::before{content:""; width:22px; height:2px; border-radius:2px; background:var(--amber-hi)}
+.hero h1{font-family:var(--serif); font-weight:900; font-size:clamp(44px,10vw,82px); line-height:1.0; letter-spacing:-.025em; color:#FBF8F2}
+.hero h1 .h1-accent{color:var(--amber-hi); font-style:italic; font-weight:700}
+.hero-tagline{margin-top:16px; font-size:clamp(17px,2.2vw,21px); line-height:1.45; color:#DAD3C6; max-width:32ch; font-weight:500}
+.disclosure{
+  display:inline-flex; align-items:flex-start; gap:9px; margin-top:24px;
+  padding:9px 14px; border-radius:14px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.17);
+  font-size:13px; line-height:1.45; color:#F3E9DA; font-weight:500;
+}
+.disclosure svg{width:15px; height:15px; flex:0 0 15px; margin-top:2px; color:var(--amber-hi)}
+.hero-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 18px; list-style:none; margin:28px 0 0; padding:18px 0 0; border-top:1px solid rgba(255,255,255,.13); max-width:560px}
+.hero-stats li{display:flex; flex-direction:column; gap:3px; min-width:0}
+.hero-stats b{font-family:var(--serif); font-weight:700; font-size:25px; line-height:1.1; color:#fff; letter-spacing:-.01em}
+.hero-stats span{font-size:10.5px; font-weight:600; letter-spacing:.07em; line-height:1.4; text-transform:uppercase; color:#A39B8E}
+@media(min-width:720px){ .hero-stats span{font-size:11.5px; letter-spacing:.09em} }
+
+/* ---------- shared section head ---------- */
+.kicker{display:inline-flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); margin-bottom:10px}
+.kicker::before{content:""; width:20px; height:2px; border-radius:2px; background:var(--amber-2)}
+.sec-head{margin-bottom:26px}
+.sec-head h2{font-family:var(--serif); font-weight:700; font-size:clamp(26px,4.4vw,40px); line-height:1.12; letter-spacing:-.018em; color:var(--ink); text-wrap:balance}
+.sec-sub{margin-top:12px; color:var(--muted); font-size:15px; line-height:1.55; max-width:62ch}
+
+/* ---------- badges / rating ---------- */
+.rank-badge{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; letter-spacing:.005em; color:var(--c); background:var(--cs); border:1px solid var(--cb); border-radius:999px; padding:5px 10px 5px 8px; white-space:nowrap}
+.rank-badge svg{width:13px; height:13px; flex:0 0 13px}
+.rating-row{display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:13.5px; color:var(--muted); line-height:1}
+.stars{position:relative; display:inline-block; font-size:13px; letter-spacing:1.5px; line-height:1; color:#DDD5C8; white-space:nowrap}
+.stars-fg{position:absolute; left:0; top:0; height:100%; overflow:hidden; color:var(--gold); white-space:nowrap}
+.rating-val{font-weight:700; color:var(--ink-2); margin-left:2px}
+.rating-dot{color:var(--faint)}
+.reviews{color:var(--muted)}
+
+/* ---------- buttons ---------- */
+.cta{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%;
+  padding:13px 16px; border-radius:12px; text-decoration:none;
+  background:var(--ink); color:#fff; font-weight:700; font-size:14.5px; letter-spacing:.005em;
+  box-shadow:0 10px 20px -14px rgba(21,20,18,.7);
+  transition:background .18s ease, transform .18s ease, box-shadow .18s ease, border-color .18s ease, color .18s ease;
+}
+.cta-arrow{font-size:16px; line-height:1; color:var(--amber-hi); transition:transform .18s ease}
+.cta:hover{background:#2B2722; transform:translateY(-1px)}
+.cta:hover .cta-arrow{transform:translateX(3px)}
+.cta:active{transform:translateY(0)}
+.cta:focus-visible{outline:3px solid var(--amber-2); outline-offset:2px}
+
+/* ---------- featured top 5 ---------- */
+.featured{background:linear-gradient(180deg,var(--sand) 0%,var(--sand-2) 100%); border-bottom:1px solid var(--line); padding:46px 0 52px}
+.featured-grid{display:grid; gap:14px; grid-template-columns:1fr}
+@media(min-width:700px){ .featured-grid{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:1040px){
+  .featured-grid{grid-template-columns:repeat(6,1fr)}
+  .fcard{grid-column:span 2}
+  .fcard:nth-child(4), .fcard:nth-child(5){grid-column:span 3}
+}
+.fcard{
+  position:relative; display:flex; flex-direction:column; background:#fff;
+  border:1px solid var(--line-2); border-radius:var(--radius); padding:20px 20px 18px;
+  box-shadow:0 1px 0 rgba(21,20,18,.03), 0 14px 32px -26px rgba(21,20,18,.4);
+}
+.fcard-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px}
+.fnum{font-family:var(--serif); font-style:italic; font-weight:700; font-size:34px; line-height:.9; color:var(--amber-2); letter-spacing:-.02em}
+.fcard-name{font-size:19px; font-weight:700; line-height:1.3; letter-spacing:-.012em; color:var(--ink); margin-bottom:8px}
+.fcard-why{margin:12px 0 14px; font-size:14.5px; line-height:1.55; color:var(--ink-2)}
+.fcard-best{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:16px; font-size:12.5px; color:var(--muted)}
+.fcard-best b{font-size:10.5px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:var(--faint); margin-right:2px}
+.chip{background:var(--sand-2); border:1px solid var(--sand-line); border-radius:999px; padding:3px 9px; font-size:12.5px; color:var(--ink-2); white-space:nowrap}
+.fcard .cta{margin-top:auto}
+
+/* ---------- browse + sticky filter bar ---------- */
+.browse{padding-bottom:56px}
+.filterbar{
+  position:sticky; top:0; z-index:40; padding:10px 0;
+  background:rgba(250,248,244,.94); border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2); backdrop-filter:blur(14px) saturate(1.2);
+}
+.filterbar-inner{display:flex; flex-direction:column; gap:9px}
+.tabs{display:flex; gap:8px; overflow-x:auto; padding:1px 1px 4px; margin:0 -1px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+  border:1px solid var(--line-2); background:#fff; color:var(--ink-2);
+  border-radius:999px; padding:8px 14px; font-size:13.5px; font-weight:600; letter-spacing:-.005em; line-height:1.2;
+  transition:background .16s ease, color .16s ease, border-color .16s ease;
+}
+.tab .count{font-size:11.5px; font-weight:700; color:var(--faint); background:var(--bg); border-radius:999px; padding:2px 7px; line-height:1.2}
+.tab:hover{border-color:#C7BCAA}
+.tab[aria-selected="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+.tab[aria-selected="true"] .count{background:rgba(255,255,255,.17); color:#fff}
+.tab:focus-visible{outline:3px solid var(--amber-2); outline-offset:2px}
+.search{position:relative; display:flex; align-items:center}
+.search > svg{position:absolute; left:14px; width:17px; height:17px; color:var(--faint); pointer-events:none}
+#search{
+  width:100%; height:44px; border-radius:999px; border:1px solid var(--line-2); background:#fff;
+  padding:0 46px 0 40px; font:inherit; font-size:15px; color:var(--ink);
+  -webkit-appearance:none; appearance:none;
+}
+#search::placeholder{color:var(--faint)}
+#search:focus{outline:none; border-color:var(--amber-2); box-shadow:0 0 0 3px rgba(224,122,43,.18)}
+#search::-webkit-search-cancel-button, #search::-webkit-search-decoration{-webkit-appearance:none; display:none}
+.search-clear{
+  position:absolute; right:6px; width:32px; height:32px; border-radius:50%; border:0;
+  background:var(--sand); color:var(--ink-2); font-size:18px; line-height:1; cursor:pointer;
+}
+.search-clear:hover{background:var(--sand-2)}
+.search-clear:focus-visible{outline:3px solid var(--amber-2); outline-offset:1px}
+@media(min-width:900px){
+  .filterbar-inner{flex-direction:row; align-items:center; gap:14px}
+  .tabs{flex:1 1 auto; flex-wrap:wrap; overflow:visible; padding-bottom:0}
+  .search{flex:0 0 300px}
+  .tab{padding:7px 12px; font-size:13px}
+}
+.browse-head{padding-top:34px}
+.browse-head .sec-sub b{color:var(--ink-2)}
+.grid{display:grid; gap:14px; grid-template-columns:1fr}
+@media(min-width:640px){ .grid{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:1000px){ .grid{grid-template-columns:repeat(3,1fr)} }
+.card{
+  display:flex; flex-direction:column; background:var(--surface);
+  border:1px solid var(--line); border-radius:16px; padding:16px 16px 16px;
+  transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.card:hover{border-color:var(--line-2); box-shadow:0 16px 32px -26px rgba(21,20,18,.5); transform:translateY(-1px)}
+.card-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px}
+.card-name{font-size:16.5px; font-weight:700; line-height:1.32; letter-spacing:-.01em; color:var(--ink); margin-bottom:7px}
+.card-hl{margin:10px 0 14px; font-size:14px; line-height:1.55; color:var(--muted)}
+.card .cta{
+  margin-top:auto; background:var(--amber-soft); color:#8A3B05; border:1px solid var(--amber-line);
+  box-shadow:none;
+}
+.card .cta .cta-arrow{color:inherit}
+.card .cta:hover{background:var(--amber); border-color:var(--amber); color:#fff}
+.loading, .empty{margin:0; padding:44px 20px; text-align:center; border:1px dashed var(--line-2); border-radius:16px; color:var(--muted); font-size:15px; grid-column:1/-1}
+.empty b{color:var(--ink-2)}
+
+/* ---------- creator resources ---------- */
+.resources{background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:48px 0 54px}
+.res-grid{display:grid; gap:14px; grid-template-columns:1fr}
+@media(min-width:820px){ .res-grid{grid-template-columns:1fr 1fr} }
+.res-card{
+  display:flex; flex-direction:column; gap:10px; text-decoration:none;
+  border-radius:20px; padding:24px 22px 22px; border:1px solid var(--line);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.res-playbook{background:linear-gradient(160deg,#FCF4ED 0%,#F6E8DB 100%); border-color:#EBD9C8}
+.res-formd{background:linear-gradient(160deg,#EFF3F8 0%,#E2E9F2 100%); border-color:#D2DBE8}
+.res-card:hover{transform:translateY(-2px); box-shadow:0 22px 44px -30px rgba(21,20,18,.5)}
+.res-card:focus-visible{outline:3px solid var(--amber-2); outline-offset:3px}
+.res-badge{align-self:flex-start; font-size:10.5px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.72); border:1px solid rgba(21,20,18,.1); color:var(--muted)}
+.res-card h3{font-family:var(--serif); font-size:clamp(22px,3vw,28px); font-weight:700; line-height:1.15; letter-spacing:-.012em; color:var(--ink); margin-top:2px}
+.res-card p{font-size:14.5px; line-height:1.6; color:var(--ink-2)}
+.res-cta{margin-top:auto; padding-top:8px; display:inline-flex; align-items:center; gap:6px; font-size:14.5px; font-weight:700; color:var(--amber)}
+.res-formd .res-cta{color:#1E4DB7}
+.res-cta span:last-child{transition:transform .18s ease}
+.res-card:hover .res-cta span:last-child{transform:translateX(3px)}
+
+/* ---------- footer ---------- */
+.site-footer{background:#141311; color:#B7B0A4; padding:42px 0 38px; font-size:13.5px; line-height:1.65}
+.foot-brand{font-family:var(--serif); font-size:22px; font-weight:700; color:#fff; margin-bottom:12px}
+.foot-note{margin-bottom:12px; max-width:86ch}
+.foot-note .disc{color:var(--amber-hi); font-weight:600}
+.foot-links{display:flex; flex-wrap:wrap; gap:8px 20px; margin:18px 0 14px; padding-top:16px; border-top:1px solid rgba(255,255,255,.12)}
+.foot-links a{color:#E9E2D6; text-decoration:none; font-weight:600}
+.foot-links a:hover{color:var(--amber-hi)}
+.foot-copy{color:#7C766C; font-size:12.5px}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important; animation:none !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#browse">Skip to all finds</a>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <nav class="topnav" aria-label="Site">
+      <a class="brand" href="#top" aria-label="Daily Finds Picks — top of page">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#221F1A" stroke="rgba(255,255,255,.14)"/><path d="M31 11l4.8 12.6L48.5 28l-12.7 4.4L31 45l-4.8-12.6L13.5 28l12.7-4.4z" fill="#F0A35E"/><circle cx="46.5" cy="45.5" r="5.5" fill="#FFF7EC"/></svg>
+        <span class="brand-name">Daily Finds <em>Picks</em></span>
+      </a>
+      <span class="topnav-updated" id="top-updated">Updated daily</span>
+    </nav>
+
+    <p class="hero-kicker">Amazon Best Sellers · Curated Daily</p>
+    <h1>Daily Finds <span class="h1-accent">Picks</span></h1>
+    <p class="hero-tagline">24-Hour Amazon Best Sellers &amp; Practical Everyday Finds</p>
+
+    <p class="disclosure" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span>As an Amazon Associate I earn from qualifying purchases.</span>
+    </p>
+
+    <ul class="hero-stats" aria-label="Today's snapshot">
+      <li><b id="stat-count">49</b><span>product pages verified</span></li>
+      <li><b>6</b><span>categories · no books</span></li>
+      <li><b id="stat-updated">Dec 27</b><span>latest snapshot</span></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- ================= FEATURED TOP 5 ================= -->
+  <section class="featured" id="featured" aria-labelledby="featured-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Featured Top 5</p>
+        <h2 id="featured-title">5 Practical Amazon Home &amp; Desk Finds People Actually Keep</h2>
+        <p class="sec-sub">Hand-picked from today’s best-seller lists — the ones that earn their place in everyday use. No price is quoted here: tap any card to check the current price on Amazon.</p>
+      </div>
+      <div class="featured-grid" id="featured-grid">
+        <p class="loading">Loading today’s featured picks…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BROWSE ALL ================= -->
+  <section class="browse" id="browse" aria-labelledby="browse-title">
+    <div class="filterbar" id="filterbar">
+      <div class="wrap filterbar-inner">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Filter by category">
+          <button class="tab" role="tab" type="button" data-cat="All" aria-selected="true">All</button>
+        </div>
+        <div class="search" role="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search" type="search" placeholder="Search products or brands…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search products">
+          <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="sec-head browse-head">
+        <p class="kicker">Browse the full list</p>
+        <h2 id="browse-title">Every find, sorted by category rank</h2>
+        <p class="sec-sub" id="result-summary" aria-live="polite">Showing 49 of 49 products</p>
+      </div>
+      <div class="grid" id="grid">
+        <p class="loading">Loading today’s finds…</p>
+      </div>
+      <p class="empty" id="empty" hidden>No finds match your search. Try another word, or tap <b>All</b> to see the full list.</p>
+    </div>
+  </section>
+
+  <!-- ================= CREATOR RESOURCES ================= -->
+  <section class="resources" id="resources" aria-labelledby="resources-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Creator Resources</p>
+        <h2 id="resources-title">Tools from the maker behind Daily Finds Picks</h2>
+        <p class="sec-sub">Two separate projects we build and use ourselves — unrelated to the Amazon links above.</p>
+      </div>
+      <div class="res-grid">
+        <a class="res-card res-playbook" href="https://csmin0718.github.io/threads-playbook/en/" target="_blank" rel="noopener">
+          <span class="res-badge">Digital Playbook</span>
+          <h3>The Faceless Threads Playbook</h3>
+          <p>Turn simple text posts into views and daily sales — 150 hooks, 50 money threads, DM scripts and a 30-day plan for faceless Threads &amp; Instagram pages.</p>
+          <span class="res-cta"><span>Explore the Playbook</span><span aria-hidden="true">→</span></span>
+        </a>
+        <a class="res-card res-formd" href="https://csmin0718.github.io/formd-wire/" target="_blank" rel="noopener">
+          <span class="res-badge">SEC Filing Data</span>
+          <h3>FormD Wire</h3>
+          <p>Follow new SEC Form D filings, 13F moves and top institutional investors in one clean daily feed — a structured data snapshot for people who watch private markets.</p>
+          <span class="res-cta"><span>Visit FormD Wire</span><span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-brand">Daily Finds Picks</p>
+    <p class="foot-note">Daily Finds Picks is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. <span class="disc">As an Amazon Associate I earn from qualifying purchases.</span></p>
+    <p class="foot-note">Prices, ranks, ratings and review counts change frequently. Nothing on this page is a quoted price — use the “Check current price” button on any card to see today’s price and availability on Amazon. Snapshot captured <span id="foot-updated">Dec 27, 2026 · 02:20 KST</span>. Product names and trademarks belong to their respective owners.</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#featured">Featured Top 5</a>
+      <a href="#browse">All finds</a>
+      <a href="#resources">Creator Resources</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+    <p class="foot-copy">© 2026 Daily Finds Picks</p>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap" style="padding:24px 18px 48px">
+    <p class="empty" style="text-align:left">Daily Finds Picks needs JavaScript to load today’s product list from <code>products.json</code>. Please enable JavaScript and refresh the page.</p>
+  </div>
+</noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  var ICONS = {
+    'Electronics': '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    'Computers & Accessories': '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+    'Home & Kitchen': '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+    'Office Products': '<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>',
+    'Health & Household': '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+    'Sports & Outdoors': '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>'
+  };
+  var FALLBACK_ICON = '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>';
+
+  function slugify(s){
+    return String(s).toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  }
+  function iconFor(cat){
+    var body = ICONS[cat] || FALLBACK_ICON;
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function fmtInt(n){ return Number(n).toLocaleString('en-US'); }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var DATA = null;
+  var state = { cat: 'All', q: '' };
+
+  var tabsEl = $('tabs'), gridEl = $('grid'), featuredGridEl = $('featured-grid'),
+      emptyEl = $('empty'), summaryEl = $('result-summary'), searchEl = $('search'),
+      clearBtn = $('search-clear');
+
+  function ratingHtml(it){
+    if (it.rating == null) return '';
+    var r = Number(it.rating);
+    var pct = Math.max(0, Math.min(100, (r / 5) * 100));
+    var full = '★★★★★';
+    var html = '<span class="stars" role="img" aria-label="Rated ' + r.toFixed(1) + ' out of 5 stars">' + full +
+               '<span class="stars-fg" style="width:' + pct.toFixed(1) + '%">' + full + '</span></span>' +
+               '<span class="rating-val">' + r.toFixed(1) + '</span>';
+    if (it.reviews != null) {
+      html += '<span class="rating-dot" aria-hidden="true">·</span><span class="reviews">' + fmtInt(it.reviews) + ' reviews</span>';
+    }
+    return html;
+  }
+
+  function ctaHtml(it){
+    return '<a class="cta" href="' + esc(it.affiliate_url) + '" target="_blank" rel="nofollow sponsored noopener" ' +
+           'aria-label="Check current price for ' + esc(it.short_name) + ' on Amazon (opens in a new tab)">' +
+           '<span>Check current price</span><span class="cta-arrow" aria-hidden="true">→</span></a>';
+  }
+
+  function rankBadge(it){
+    return '<span class="rank-badge">' + iconFor(it.category) + esc(it.rank_label) + '</span>';
+  }
+
+  function cardHtml(it){
+    return '<article class="card cat-' + slugify(it.category) + '">' +
+      '<div class="card-top">' + rankBadge(it) + '</div>' +
+      '<h3 class="card-name">' + esc(it.short_name) + '</h3>' +
+      '<div class="rating-row">' + ratingHtml(it) + '</div>' +
+      '<p class="card-hl">' + esc(it.highlight_en) + '</p>' +
+      ctaHtml(it) +
+    '</article>';
+  }
+
+  function renderMeta(){
+    $('stat-count').textContent = DATA.count;
+    $('top-updated').textContent = 'Updated ' + (DATA.updated_short || 'daily');
+    var shortDay = DATA.updated_short || '';
+    try {
+      if (DATA.updated_iso) {
+        shortDay = new Date(DATA.updated_iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      }
+    } catch (e) {}
+    $('stat-updated').textContent = shortDay || 'Daily';
+    $('foot-updated').textContent = DATA.updated_label || '';
+    if (DATA.roundup_title) $('featured-title').textContent = DATA.roundup_title;
+  }
+
+  function renderTabs(){
+    var cats = ['All'].concat(DATA.categories || []);
+    tabsEl.innerHTML = cats.map(function(cat){
+      var on = state.cat === cat;
+      var count = cat === 'All' ? DATA.count : (DATA.counts_by_category[cat] || 0);
+      return '<button class="tab" role="tab" type="button" data-cat="' + esc(cat) + '" aria-selected="' + (on ? 'true' : 'false') + '" tabindex="' + (on ? '0' : '-1') + '">' +
+             esc(cat) + ' <span class="count">' + count + '</span></button>';
+    }).join('');
+  }
+
+  function renderFeatured(){
+    var byAsin = {};
+    DATA.items.forEach(function(it){ byAsin[it.asin] = it; });
+    var html = (DATA.roundup || []).map(function(r){
+      var it = byAsin[r.asin];
+      if (!it) return '';
+      var chips = String(r.best_for || '').split(',').map(function(s){ return s.trim(); })
+        .filter(Boolean).map(function(s){ return '<span class="chip">' + esc(s) + '</span>'; }).join('');
+      return '<article class="fcard cat-' + slugify(it.category) + '">' +
+        '<div class="fcard-head">' +
+          '<span class="fnum" aria-hidden="true">' + String(r.n || '').padStart(2, '0') + '</span>' +
+          rankBadge(it) +
+        '</div>' +
+        '<h3 class="fcard-name">' + esc(it.short_name) + '</h3>' +
+        '<div class="rating-row">' + ratingHtml(it) + '</div>' +
+        '<p class="fcard-why">' + esc(r.why_it_works) + '</p>' +
+        '<div class="fcard-best"><b>Best for</b>' + chips + '</div>' +
+        ctaHtml(it) +
+      '</article>';
+    }).join('');
+    featuredGridEl.innerHTML = html || '<p class="empty">Today’s roundup is being prepared — please check back shortly.</p>';
+  }
+
+  function renderGrid(){
+    var q = state.q.trim().toLowerCase();
+    var terms = q.split(/\s+/).filter(Boolean);
+    var list = DATA.items.filter(function(it){
+      if (state.cat !== 'All' && it.category !== state.cat) return false;
+      if (!terms.length) return true;
+      var hay = (it.short_name + ' ' + it.category + ' ' + it.highlight_en + ' ' + it.asin + ' ' + it.rank_label).toLowerCase();
+      return terms.every(function(t){ return hay.indexOf(t) !== -1; });
+    }).sort(function(a, b){
+      var ci = DATA.categories.indexOf(a.category) - DATA.categories.indexOf(b.category);
+      return ci !== 0 ? ci : (a.rank - b.rank);
+    });
+
+    gridEl.innerHTML = list.map(cardHtml).join('');
+    emptyEl.hidden = list.length !== 0;
+
+    var sum = 'Showing <b>' + list.length + '</b> of ' + DATA.count + ' products';
+    if (state.cat !== 'All') sum += ' in <b>' + esc(state.cat) + '</b>';
+    if (terms.length) sum += ' matching “<b>' + esc(state.q.trim()) + '</b>”';
+    summaryEl.innerHTML = sum;
+
+    clearBtn.hidden = state.q.length === 0;
+  }
+
+  function selectCat(cat){
+    state.cat = cat;
+    var tabs = tabsEl.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-cat') === cat;
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].tabIndex = on ? 0 : -1;
+    }
+    renderGrid();
+  }
+
+  function addItemListJsonLd(){
+    try {
+      var ld = {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Daily Finds Picks — Today’s Amazon Best Sellers edit',
+        numberOfItems: DATA.items.length,
+        itemListElement: DATA.items.map(function(it, i){
+          return { '@type': 'ListItem', position: i + 1, name: it.short_name, url: it.affiliate_url };
+        })
+      };
+      var s = document.createElement('script');
+      s.type = 'application/ld+json';
+      s.textContent = JSON.stringify(ld);
+      document.head.appendChild(s);
+    } catch (e) {}
+  }
+
+  function init(){
+    renderMeta();
+    renderTabs();
+    renderFeatured();
+    renderGrid();
+    addItemListJsonLd();
+  }
+
+  tabsEl.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.tab') : null;
+    if (btn) selectCat(btn.getAttribute('data-cat'));
+  });
+  tabsEl.addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var tabs = Array.prototype.slice.call(tabsEl.querySelectorAll('.tab'));
+    var cur = -1;
+    for (var i = 0; i < tabs.length; i++) if (tabs[i].getAttribute('aria-selected') === 'true') cur = i;
+    var next = e.key === 'ArrowRight' ? (cur + 1) % tabs.length : (cur - 1 + tabs.length) % tabs.length;
+    selectCat(tabs[next].getAttribute('data-cat'));
+    tabs[next].focus();
+    e.preventDefault();
+  });
+
+  searchEl.addEventListener('input', function(){
+    state.q = searchEl.value;
+    renderGrid();
+  });
+  searchEl.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && searchEl.value) {
+      searchEl.value = ''; state.q = '';
+      renderGrid();
+    }
+  });
+  clearBtn.addEventListener('click', function(){
+    searchEl.value = ''; state.q = '';
+    renderGrid();
+    searchEl.focus();
+  });
+
+  fetch('products.json', { cache: 'no-store' })
+    .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(data){
+      DATA = data;
+      init();
+    })
+    .catch(function(err){
+      console.error('Failed to load products.json', err);
+      var msg = '<p class="empty">Couldn’t load today’s list just now. Please refresh the page in a moment.</p>';
+      gridEl.innerHTML = msg;
+      featuredGridEl.innerHTML = msg;
+    });
+})();
+</script>
+</body>
+</html>
