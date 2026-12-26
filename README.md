@@ -10,6 +10,11 @@ list of practical physical products. Static site (GitHub Pages), no build step, 
 - `og-image.png` — 1200×630 social card (regenerate with `scripts/make_og.py`)
 - `favicon.svg`, `robots.txt`, `sitemap.xml`, `.nojekyll`
 
+> **Pages source:** this repo's GitHub Pages site is served from the **`gh-pages`** branch
+> (root). `scripts/publish.sh` pushes the same commit to both `main` and `gh-pages`, so any
+> daily update made through the script is live ~1 minute later. If you push manually, push
+> both branches: `git push origin HEAD:main && git push -f origin HEAD:gh-pages`.
+
 ## Compliance rules baked in
 
 - Every affiliate link: `https://www.amazon.com/dp/{ASIN}?tag=dailyfindspicks-20`

@@ -39,4 +39,6 @@ if git diff --cached --quiet; then
 fi
 git commit -m "$MSG"
 git push origin HEAD:main
+# GitHub Pages for this repo publishes from the gh-pages branch (auto-enabled); keep both in sync
+git push -f origin HEAD:gh-pages
 echo "Pushed: $(git rev-parse --short HEAD)"
