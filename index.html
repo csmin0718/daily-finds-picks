@@ -85,6 +85,11 @@ h1,h2,h3,p{margin:0}
 .cat-office-products{--c:#0E766E; --cs:#E3F5F2; --cb:#BEE6E0}
 .cat-health-and-household{--c:#15803D; --cs:#E8F6EC; --cb:#C2E5CB}
 .cat-sports-and-outdoors{--c:#BE185D; --cs:#FCE8F1; --cb:#F5C5DA}
+.cat-luxury-beauty{--c:#9F1239; --cs:#FFF1F2; --cb:#FECDD3}
+.cat-kitchen-and-dining{--c:#B45309; --cs:#FEF3C7; --cb:#FDE68A}
+.cat-automotive{--c:#1D4ED8; --cs:#DBEAFE; --cb:#BFDBFE}
+.cat-clothing-shoes-and-jewelry{--c:#7E22CE; --cs:#F3E8FF; --cb:#E9D5FF}
+.cat-new-releases{--c:#0F766E; --cs:#CCFBF1; --cb:#99F6E4}
 
 /* ---------- hero ---------- */
 .hero{position:relative; overflow:hidden; background:#141311; color:#F7F3EC; padding:20px 0 42px}
@@ -304,7 +309,7 @@ h1,h2,h3,p{margin:0}
 
     <ul class="hero-stats" aria-label="Today's snapshot">
       <li><b id="stat-count">49</b><span>product pages verified</span></li>
-      <li><b>6</b><span>categories · no books</span></li>
+      <li><b id="stat-cats">6</b><span>categories · no books</span></li>
       <li><b id="stat-updated">Dec 27</b><span>latest snapshot</span></li>
     </ul>
   </div>
@@ -410,7 +415,12 @@ h1,h2,h3,p{margin:0}
     'Home & Kitchen': '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
     'Office Products': '<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>',
     'Health & Household': '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
-    'Sports & Outdoors': '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>'
+    'Sports & Outdoors': '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+    'Luxury Beauty': '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/>',
+    'Kitchen & Dining': '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>',
+    'Automotive': '<path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/>',
+    'Clothing, Shoes & Jewelry': '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+    'New Releases': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>'
   };
   var FALLBACK_ICON = '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>';
 
@@ -472,6 +482,7 @@ h1,h2,h3,p{margin:0}
 
   function renderMeta(){
     $('stat-count').textContent = DATA.count;
+    if ($('stat-cats')) $('stat-cats').textContent = (DATA.categories || []).length;
     $('top-updated').textContent = 'Updated ' + (DATA.updated_short || 'daily');
     var shortDay = DATA.updated_short || '';
     try {
