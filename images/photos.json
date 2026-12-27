@@ -1,0 +1,683 @@
+{
+ "note": "ASIN -> local photo map used by scripts/build_products.py. New ASINs fall back to an unused photo from the same category.",
+ "by_asin": {
+  "B09QXKWBVN": {
+   "file": "dfp-b09qxkwbvn.webp",
+   "page": "https://unsplash.com/photos/DEuob2v77wI",
+   "photographer": null
+  },
+  "B00S93EQUK": {
+   "file": "dfp-b00s93equk.webp",
+   "page": "https://unsplash.com/photos/AqA5MCWg",
+   "photographer": "@revolvepizzaoven"
+  },
+  "B015TKUPIC": {
+   "file": "dfp-b015tkupic.webp",
+   "page": "https://unsplash.com/photos/trwsoLzpfAM",
+   "photographer": null
+  },
+  "B00BETY3EU": {
+   "file": "dfp-b00bety3eu.webp",
+   "page": "https://unsplash.com/photos/3uYX3lFHitU",
+   "photographer": "@anniespratt"
+  },
+  "B0113UZJE2": {
+   "file": "dfp-b0113uzje2.webp",
+   "page": "https://unsplash.com/photos/dZAb0Km1ELY",
+   "photographer": "@user_pascal"
+  },
+  "B0C1Y8Z6VT": {
+   "file": "dfp-b0c1y8z6vt.webp",
+   "page": "https://unsplash.com/photos/xdEeISgxyBI",
+   "photographer": "@allysphotos"
+  },
+  "B0GD2MX57V": {
+   "file": "dfp-b0gd2mx57v.webp",
+   "page": "https://unsplash.com/photos/vZUuN08D8L8",
+   "photographer": "@tghc"
+  },
+  "B003OAJGJO": {
+   "file": "dfp-b003oajgjo.webp",
+   "page": "https://unsplash.com/photos/5Ol8clT0vFw",
+   "photographer": "@frontrowsociety_net"
+  },
+  "B01FV0F8H8": {
+   "file": "dfp-b01fv0f8h8.webp",
+   "page": "https://unsplash.com/photos/ByCZSh263Hs",
+   "photographer": "@abparvar"
+  },
+  "B002G9UDYG": {
+   "file": "dfp-b002g9udyg.webp",
+   "page": "https://unsplash.com/photos/_w",
+   "photographer": "@lacrafter"
+  },
+  "B000J07BRQ": {
+   "file": "dfp-b000j07brq.webp",
+   "page": "https://unsplash.com/photos/5FN_rHDs4pE",
+   "photographer": "@samdewo99"
+  },
+  "B01L8JJY08": {
+   "file": "dfp-b01l8jjy08.webp",
+   "page": "https://unsplash.com/photos/CSjytrInmPk",
+   "photographer": "@valeriiamiller"
+  },
+  "B0FN3KHNWC": {
+   "file": "dfp-b0fn3khnwc.webp",
+   "page": "https://unsplash.com/photos/iexrtpiWLEw",
+   "photographer": "@pokoskincare"
+  },
+  "B0764HS4SL": {
+   "file": "dfp-b0764hs4sl.webp",
+   "page": "https://unsplash.com/photos/ftUHuvzIRl4",
+   "photographer": "@renjunn"
+  },
+  "B0014BYHGC": {
+   "file": "dfp-b0014byhgc.webp",
+   "page": "https://unsplash.com/photos/uHYtp3w08Ho",
+   "photographer": "@anna_khromova"
+  },
+  "B077ZMKWVM": {
+   "file": "dfp-b077zmkwvm.webp",
+   "page": "https://unsplash.com/photos/TvL5vIgwiwo",
+   "photographer": "@mediamodifier"
+  },
+  "B07YP1TB6P": {
+   "file": "dfp-b07yp1tb6p.webp",
+   "page": "https://unsplash.com/photos/v04zNpvKoU",
+   "photographer": "@gabrecameron"
+  },
+  "B07PZF3QS3": {
+   "file": "dfp-b07pzf3qs3.webp",
+   "page": "https://unsplash.com/photos/VuhZ2fPWp5U",
+   "photographer": "@mallorcanrelish"
+  },
+  "B0DXW2FP8Y": {
+   "file": "dfp-b0dxw2fp8y.webp",
+   "page": "https://unsplash.com/photos/2m6GjKScw20",
+   "photographer": "@thibaultv"
+  },
+  "B01C5IHGJW": {
+   "file": "dfp-b01c5ihgjw.webp",
+   "page": "https://unsplash.com/photos/nPjvPEJycMc",
+   "photographer": "@crissyjarvis"
+  },
+  "B0CP9Z56SW": {
+   "file": "dfp-b0cp9z56sw.webp",
+   "page": "https://unsplash.com/photos/vVhT49dYXd4",
+   "photographer": "@houstonmax"
+  },
+  "B004QF0TFQ": {
+   "file": "dfp-b004qf0tfq.webp",
+   "page": "https://unsplash.com/photos/JE4PlwtDos0",
+   "photographer": "@design_dev"
+  },
+  "B0C7935G9F": {
+   "file": "dfp-b0c7935g9f.webp",
+   "page": "https://unsplash.com/photos/LgoehzzFAMA",
+   "photographer": "@30mshooter"
+  },
+  "B0CS3B7MD8": {
+   "file": "dfp-b0cs3b7md8.webp",
+   "page": "https://unsplash.com/photos/vhTq9o6I2R0",
+   "photographer": "@domix_629"
+  },
+  "B07V37GVY9": {
+   "file": "dfp-b07v37gvy9.webp",
+   "page": "https://unsplash.com/photos/q5ngb7TKPlQ",
+   "photographer": "@stadinstudio"
+  },
+  "B0FPYD1S7Z": {
+   "file": "dfp-b0fpyd1s7z.webp",
+   "page": "https://unsplash.com/photos/TZBLq6MDfxc",
+   "photographer": "@harpersunday"
+  },
+  "B084RQKLV8": {
+   "file": "dfp-b084rqklv8.webp",
+   "page": "https://unsplash.com/photos/YWl9W8iBiUk",
+   "photographer": "@deninlawley"
+  },
+  "B086KSDTQ4": {
+   "file": "dfp-b086ksdtq4.webp",
+   "page": "https://unsplash.com/photos/1JwlPWx4HQ4",
+   "photographer": "@is_it_ivan"
+  },
+  "B01G5EA74I": {
+   "file": "dfp-b01g5ea74i.webp",
+   "page": "https://unsplash.com/photos/6m2p3WbfYyo",
+   "photographer": "@rnstudioxofficial"
+  },
+  "B01J8DLGU2": {
+   "file": "dfp-b01j8dlgu2.webp",
+   "page": "https://unsplash.com/photos/iqTlJhC2pys",
+   "photographer": "@introspectivedsgn"
+  },
+  "B07W46BX31": {
+   "file": "dfp-b07w46bx31.webp",
+   "page": "https://unsplash.com/photos/E4Oz0TZUDe8",
+   "photographer": "@wesleyphotography"
+  },
+  "B00006IFHD": {
+   "file": "dfp-b00006ifhd.webp",
+   "page": "https://unsplash.com/photos/antE",
+   "photographer": "@brett_jordan"
+  },
+  "B0000ANHT7": {
+   "file": "dfp-b0000anht7.webp",
+   "page": "https://unsplash.com/photos/_8N3T1ceiGo",
+   "photographer": "@cherstve_pechivo"
+  },
+  "B082PMRSBK": {
+   "file": "dfp-b082pmrsbk.webp",
+   "page": "https://unsplash.com/photos/ynYSymMhAUs",
+   "photographer": "@jiarong77"
+  },
+  "B0DR9PMK1W": {
+   "file": "dfp-b0dr9pmk1w.webp",
+   "page": "https://unsplash.com/photos/ZnC0fjPaagY",
+   "photographer": "@jesse_kayman"
+  },
+  "B084131T6G": {
+   "file": "dfp-b084131t6g.webp",
+   "page": "https://unsplash.com/photos/pztT0MCSdX8",
+   "photographer": "@mahenrin"
+  },
+  "B009VUHLHA": {
+   "file": "dfp-b009vuhlha.webp",
+   "page": "https://unsplash.com/photos/JcCtLS9FXHM",
+   "photographer": "@karinasyrotiuk"
+  },
+  "B09JP2TRK4": {
+   "file": "dfp-b09jp2trk4.webp",
+   "page": "https://unsplash.com/photos/B0yPHSZ06ME",
+   "photographer": "@sahejbrar_"
+  },
+  "B00G2XGC88": {
+   "file": "dfp-b00g2xgc88.webp",
+   "page": "https://unsplash.com/photos/F16B5nl7Qk8",
+   "photographer": "@dmey503"
+  },
+  "B001GAOTSW": {
+   "file": "dfp-b001gaotsw.webp",
+   "page": "https://unsplash.com/photos/3ym6i13Y9LU",
+   "photographer": "@m15ky"
+  },
+  "B075JNL94T": {
+   "file": "dfp-b075jnl94t.webp",
+   "page": "https://unsplash.com/photos/577r0DEOl70",
+   "photographer": "@antjewinkler"
+  },
+  "B0HKTTSP9J": {
+   "file": "dfp-b0hkttsp9j.webp",
+   "page": "https://unsplash.com/photos/QM77NRAFVOg",
+   "photographer": "@missswiss"
+  },
+  "B09BDGQYW5": {
+   "file": "dfp-b09bdgqyw5.webp",
+   "page": "https://unsplash.com/photos/wCk",
+   "photographer": "@syamsulhaj"
+  },
+  "B00K5CN73A": {
+   "file": "dfp-b00k5cn73a.webp",
+   "page": "https://unsplash.com/photos/k53k6gzCllA",
+   "photographer": "@brettwharton"
+  },
+  "B07L4JCG7T": {
+   "file": "dfp-b07l4jcg7t.webp",
+   "page": "https://unsplash.com/photos/ITAj5s8mjrY",
+   "photographer": "@dszlipe"
+  },
+  "B08J8GZXKZ": {
+   "file": "dfp-b08j8gzxkz.webp",
+   "page": "https://unsplash.com/photos/RIiA",
+   "photographer": "@chuttersnap"
+  },
+  "B0CYJBB2JQ": {
+   "file": "dfp-b0cyjbb2jq.webp",
+   "page": "https://unsplash.com/photos/8lG2TD4V3r4",
+   "photographer": "@vidak"
+  },
+  "B0GR1BFYLS": {
+   "file": "dfp-b0gr1bfyls.webp",
+   "page": "https://unsplash.com/photos/0sHorINihAI",
+   "photographer": "@beautinow_niche_perfume"
+  },
+  "B0CHGFG64S": {
+   "file": "dfp-b0chgfg64s.webp",
+   "page": "https://unsplash.com/photos/EBJwC_ch5B8",
+   "photographer": "@omikron"
+  },
+  "B0CPLVLFK2": {
+   "file": "dfp-b0cplvlfk2.webp",
+   "page": "https://unsplash.com/photos/ga1MX0gGgx4",
+   "photographer": "@muzkafilms"
+  },
+  "B0CM6KVCSX": {
+   "file": "dfp-b0cm6kvcsx.webp",
+   "page": "https://unsplash.com/photos/rETBitDCQy8",
+   "photographer": "@frontrowsociety_net"
+  },
+  "B01M16WBW1": {
+   "file": "dfp-b01m16wbw1.webp",
+   "page": "https://unsplash.com/photos/gSOdp7YlgNQ",
+   "photographer": "@susan_wilkinson"
+  },
+  "B0FPXVTNFX": {
+   "file": "dfp-b0fpxvtnfx.webp",
+   "page": "https://unsplash.com/photos/RJYhRaBEGQ4",
+   "photographer": "@ruslananaida"
+  },
+  "B0FH6YL3XC": {
+   "file": "dfp-b0fh6yl3xc.webp",
+   "page": "https://unsplash.com/photos/058N1rRtsZs",
+   "photographer": "@walls_io"
+  },
+  "B0GT76LL3W": {
+   "file": "dfp-b0gt76ll3w.webp",
+   "page": "https://unsplash.com/photos/k2JN5zC54zQ",
+   "photographer": "@keityeco"
+  },
+  "B0H4WB5B3G": {
+   "file": "dfp-b0h4wb5b3g.webp",
+   "page": "https://unsplash.com/photos/YCQJYCglgug",
+   "photographer": "@simplicity"
+  },
+  "B00EB4ADQW": {
+   "file": "dfp-b00eb4adqw.webp",
+   "page": "https://unsplash.com/photos/OrA3qt37rZ0",
+   "photographer": "@helloimnik"
+  },
+  "B0GLR8B1SP": {
+   "file": "dfp-b0glr8b1sp.webp",
+   "page": "https://unsplash.com/photos/FoKO4DpXamQ",
+   "photographer": "@erothermel"
+  },
+  "B0007ZF4OA": {
+   "file": "dfp-b0007zf4oa.webp",
+   "page": "https://unsplash.com/photos/vvVG9RQ0BtY",
+   "photographer": "@koreandirtbag"
+  },
+  "B0GJTXVN9Z": {
+   "file": "dfp-b0gjtxvn9z.webp",
+   "page": "https://unsplash.com/photos/FVs",
+   "photographer": null
+  },
+  "B0C3ZTKRGX": {
+   "file": "dfp-b0c3ztkrgx.webp",
+   "page": "https://unsplash.com/photos/loCZc",
+   "photographer": "@channnngma"
+  },
+  "B0BQR2BQYZ": {
+   "file": "dfp-b0bqr2bqyz.webp",
+   "page": "https://unsplash.com/photos/Mgw",
+   "photographer": "@pict4life"
+  },
+  "B0F7Z4QZTT": {
+   "file": "dfp-b0f7z4qztt.webp",
+   "page": "https://unsplash.com/photos/kBs6XSMCChg",
+   "photographer": "@meymigrou"
+  },
+  "B01AAH8CMA": {
+   "file": "dfp-b01aah8cma.webp",
+   "page": "https://unsplash.com/photos/OkA",
+   "photographer": "@dropfastcollective"
+  },
+  "B082314NFL": {
+   "file": "dfp-b082314nfl.webp",
+   "page": "https://unsplash.com/photos/zhMCkAL9ToU",
+   "photographer": "@thedailystruggles"
+  },
+  "B0FQFB8FMG": {
+   "file": "dfp-b0fqfb8fmg.webp",
+   "page": "https://unsplash.com/photos/rI2MXeP6sss",
+   "photographer": "@aaina"
+  },
+  "B0BFC7WQ6R": {
+   "file": "dfp-b0bfc7wq6r.webp",
+   "page": "https://unsplash.com/photos/gYvnzuoAj1Y",
+   "photographer": "@introspectivedsgn"
+  },
+  "B06X9PS779": {
+   "file": "dfp-b06x9ps779.webp",
+   "page": "https://unsplash.com/photos/GJW6b9vim1s",
+   "photographer": "@slaapwijsheid"
+  },
+  "B0DCH8VDXF": {
+   "file": "dfp-b0dch8vdxf.webp",
+   "page": "https://unsplash.com/photos/2aINQ",
+   "photographer": "@americanaez225"
+  },
+  "B0GPSKQN1D": {
+   "file": "dfp-b0gpskqn1d.webp",
+   "page": "https://unsplash.com/photos/kUXReNX3Uqw",
+   "photographer": "@jpainho"
+  },
+  "B0C2C9NHZW": {
+   "file": "dfp-b0c2c9nhzw.webp",
+   "page": "https://unsplash.com/photos/k1QUxeZTRkA",
+   "photographer": "@volantaroma"
+  },
+  "B0016HF5GK": {
+   "file": "dfp-b0016hf5gk.webp",
+   "page": "https://unsplash.com/photos/5TXz228u4eo",
+   "photographer": "@giorgiotrovato"
+  },
+  "B00Q98YPBM": {
+   "file": "dfp-b00q98ypbm.webp",
+   "page": "https://unsplash.com/photos/N_q33BT5aeA",
+   "photographer": "@iamchang"
+  },
+  "B08CRPWQHB": {
+   "file": "dfp-b08crpwqhb.webp",
+   "page": "https://unsplash.com/photos/k8TlRnE61dw",
+   "photographer": "@andreaedavis"
+  },
+  "B0C1NNYJGB": {
+   "file": "dfp-b0c1nnyjgb.webp",
+   "page": "https://unsplash.com/photos/l8GNbzFQCPo",
+   "photographer": "@vendedorescostalive"
+  },
+  "B08D66HCXW": {
+   "file": "dfp-b08d66hcxw.webp",
+   "page": "https://unsplash.com/photos/hi4uyex1tAc",
+   "photographer": "@andreasdress"
+  },
+  "B0DXY833HV": {
+   "file": "dfp-b0dxy833hv.webp",
+   "page": "https://unsplash.com/photos/qDLLP0yP7FU",
+   "photographer": "@nicolasjleclercq"
+  },
+  "B0C6FCKQML": {
+   "file": "dfp-b0c6fckqml.webp",
+   "page": "https://unsplash.com/photos/39mlECY8VkU",
+   "photographer": "@biworks"
+  },
+  "B0CWCPZNKQ": {
+   "file": "dfp-b0cwcpznkq.webp",
+   "page": "https://unsplash.com/photos/d1aIpcaI3A0",
+   "photographer": "@sagar_jain"
+  },
+  "B0HVPC1PM9": {
+   "file": "dfp-b0hvpc1pm9.webp",
+   "page": "https://unsplash.com/photos/DOTDOT27x_4",
+   "photographer": "@zelebb"
+  },
+  "B0DC91H3JK": {
+   "file": "dfp-b0dc91h3jk.webp",
+   "page": "https://unsplash.com/photos/xyMMwT0npag",
+   "photographer": "@frontrowsociety_net"
+  },
+  "B0DJGDC3BD": {
+   "file": "dfp-b0djgdc3bd.webp",
+   "page": "https://unsplash.com/photos/MsddXGPfQlA",
+   "photographer": "@kellysikkema"
+  },
+  "B0D6SX8VLQ": {
+   "file": "dfp-b0d6sx8vlq.webp",
+   "page": "https://unsplash.com/photos/cSAiU8zbm5Y",
+   "photographer": "@applefanboy"
+  },
+  "B0BZR6YBHK": {
+   "file": "dfp-b0bzr6ybhk.webp",
+   "page": "https://unsplash.com/photos/wSyuyeBMzDo",
+   "photographer": "@svalenas"
+  },
+  "B0HM9MSSL1": {
+   "file": "dfp-b0hm9mssl1.webp",
+   "page": "https://unsplash.com/photos/Di2oDZKW2es",
+   "photographer": "@bgoodpic"
+  },
+  "B0HJB69GJL": {
+   "file": "dfp-b0hjb69gjl.webp",
+   "page": "https://unsplash.com/photos/luhAYh8JpDc",
+   "photographer": "@rmrdnl"
+  },
+  "B0HC7BQSH2": {
+   "file": "dfp-b0hc7bqsh2.webp",
+   "page": "https://unsplash.com/photos/O78kGuS079Y",
+   "photographer": "@dada_design"
+  },
+  "B09PRB1MZM": {
+   "file": "dfp-b09prb1mzm.webp",
+   "page": "https://unsplash.com/photos/jJts",
+   "photographer": "@neerajbhateja"
+  },
+  "B0DXJQT19B": {
+   "file": "dfp-b0dxjqt19b.webp",
+   "page": "https://unsplash.com/photos/XxvKhAUs2PA",
+   "photographer": "@barryalbert24"
+  },
+  "B0GR6FHGXX": {
+   "file": "dfp-b0gr6fhgxx.webp",
+   "page": "https://unsplash.com/photos/9l_326FISzk",
+   "photographer": "@lucabravo"
+  },
+  "B08H8ZLKKK": {
+   "file": "dfp-b08h8zlkkk.webp",
+   "page": "https://unsplash.com/photos/mTm0YLorp1Y",
+   "photographer": "@user_pascal"
+  },
+  "B0GR1JTFP8": {
+   "file": "dfp-b0gr1jtfp8.webp",
+   "page": "https://unsplash.com/photos/wJpl8D38Tq8",
+   "photographer": "@goran_ivos"
+  },
+  "B0HLD9WFKD": {
+   "file": "dfp-b0hld9wfkd.webp",
+   "page": "https://unsplash.com/photos/9EeMs4LxdTc",
+   "photographer": "@sasun1990"
+  },
+  "B0FB8QB54F": {
+   "file": "dfp-b0fb8qb54f.webp",
+   "page": "https://unsplash.com/photos/aY",
+   "photographer": "@isaax_the_artist"
+  },
+  "B0874M3KW4": {
+   "file": "dfp-b0874m3kw4.webp",
+   "page": "https://unsplash.com/photos/ZYtZqoG4iCY",
+   "photographer": "@alesnesetril"
+  },
+  "B0HHG71SX9": {
+   "file": "dfp-b0hhg71sx9.webp",
+   "page": "https://unsplash.com/photos/XTQzTMd5npk",
+   "photographer": "@alexgoesglobal"
+  },
+  "B0HHM7BVZ9": {
+   "file": "dfp-b0hhm7bvz9.webp",
+   "page": "https://unsplash.com/photos/95iyRudI1rQ",
+   "photographer": "@willowlane"
+  },
+  "B00NTCH52W": {
+   "file": "dfp-b00ntch52w.webp",
+   "page": "https://unsplash.com/photos/pg4ckrUtiCE",
+   "photographer": "@syedabsarahmad"
+  },
+  "B0FLB3D1M9": {
+   "file": "dfp-b0flb3d1m9.webp",
+   "page": "https://unsplash.com/photos/YK_XpCqtdeM",
+   "photographer": "@ironlogicfit"
+  },
+  "B0HFTDPF8N": {
+   "file": "dfp-b0hftdpf8n.webp",
+   "page": "https://unsplash.com/photos/xI3jbzuLuS0",
+   "photographer": "@francescagrima"
+  },
+  "B0HGTMX8ZF": {
+   "file": "dfp-b0hgtmx8zf.webp",
+   "page": "https://unsplash.com/photos/OGgA0Yo9Dk8",
+   "photographer": "@taylor65s"
+  },
+  "B079VP6DH5": {
+   "file": "dfp-b079vp6dh5.webp",
+   "page": "https://unsplash.com/photos/51RXOjT9koo",
+   "photographer": "@rasenkantenstein"
+  },
+  "B0HQ6TFVRP": {
+   "file": "dfp-b0hq6tfvrp.webp",
+   "page": "https://unsplash.com/photos/H0FHpRQVh1A",
+   "photographer": "@ravipalwe"
+  },
+  "B0GMPBCJQR": {
+   "file": "dfp-b0gmpbcjqr.webp",
+   "page": "https://unsplash.com/photos/YZr3njvtzGk",
+   "photographer": "@16statues"
+  },
+  "B0CTD3M2HD": {
+   "file": "dfp-b0ctd3m2hd.webp",
+   "page": "https://unsplash.com/photos/Zs1hveze0VY",
+   "photographer": "@innasafa"
+  },
+  "B01NAPQ4QP": {
+   "file": "dfp-b01napq4qp.webp",
+   "page": "https://unsplash.com/photos/qGOydoa1DeA",
+   "photographer": "@desiccantpak"
+  },
+  "B09NF7RLYH": {
+   "file": "dfp-b09nf7rlyh.webp",
+   "page": "https://unsplash.com/photos/6w_RiUhcbnA",
+   "photographer": "@rowespurling"
+  },
+  "B0035LCFNQ": {
+   "file": "dfp-b0035lcfnq.webp",
+   "page": "https://unsplash.com/photos/A",
+   "photographer": "@purzlbaum"
+  },
+  "B083JHCCV2": {
+   "file": "dfp-b083jhccv2.webp",
+   "page": "https://unsplash.com/photos/S6vtdyE2u3g",
+   "photographer": "@contentpixie"
+  }
+ },
+ "by_category": {
+  "Luxury Beauty": [
+   "dfp-b09qxkwbvn.webp",
+   "dfp-b00bety3eu.webp",
+   "dfp-b0gd2mx57v.webp",
+   "dfp-b0fn3khnwc.webp",
+   "dfp-b0c7935g9f.webp",
+   "dfp-b0fpyd1s7z.webp",
+   "dfp-b0hkttsp9j.webp",
+   "dfp-b0gr1bfyls.webp",
+   "dfp-b0fpxvtnfx.webp",
+   "dfp-b0gt76ll3w.webp"
+  ],
+  "Kitchen & Dining": [
+   "dfp-b00s93equk.webp",
+   "dfp-b0113uzje2.webp",
+   "dfp-b003oajgjo.webp",
+   "dfp-b0764hs4sl.webp",
+   "dfp-b07yp1tb6p.webp",
+   "dfp-b07pzf3qs3.webp",
+   "dfp-b0dr9pmk1w.webp",
+   "dfp-b009vuhlha.webp",
+   "dfp-b00g2xgc88.webp",
+   "dfp-b09bdgqyw5.webp",
+   "dfp-b08j8gzxkz.webp",
+   "dfp-b0cyjbb2jq.webp",
+   "dfp-b0chgfg64s.webp",
+   "dfp-b0cplvlfk2.webp",
+   "dfp-b0fh6yl3xc.webp"
+  ],
+  "Automotive": [
+   "dfp-b015tkupic.webp",
+   "dfp-b0c1y8z6vt.webp",
+   "dfp-b0dxw2fp8y.webp",
+   "dfp-b0cs3b7md8.webp",
+   "dfp-b07v37gvy9.webp",
+   "dfp-b084rqklv8.webp",
+   "dfp-b01g5ea74i.webp",
+   "dfp-b01j8dlgu2.webp",
+   "dfp-b07w46bx31.webp",
+   "dfp-b0cm6kvcsx.webp"
+  ],
+  "Office Products": [
+   "dfp-b01fv0f8h8.webp",
+   "dfp-b000j07brq.webp",
+   "dfp-b01c5ihgjw.webp",
+   "dfp-b00006ifhd.webp",
+   "dfp-b082pmrsbk.webp",
+   "dfp-b084131t6g.webp",
+   "dfp-b001gaotsw.webp",
+   "dfp-b07l4jcg7t.webp",
+   "dfp-b0glr8b1sp.webp"
+  ],
+  "Clothing, Shoes & Jewelry": [
+   "dfp-b002g9udyg.webp",
+   "dfp-b01l8jjy08.webp",
+   "dfp-b0014byhgc.webp",
+   "dfp-b077zmkwvm.webp",
+   "dfp-b004qf0tfq.webp",
+   "dfp-b086ksdtq4.webp",
+   "dfp-b0000anht7.webp",
+   "dfp-b09jp2trk4.webp",
+   "dfp-b075jnl94t.webp",
+   "dfp-b00k5cn73a.webp"
+  ],
+  "Home & Kitchen": [
+   "dfp-b0cp9z56sw.webp",
+   "dfp-b01m16wbw1.webp",
+   "dfp-b0h4wb5b3g.webp",
+   "dfp-b0bqr2bqyz.webp",
+   "dfp-b082314nfl.webp",
+   "dfp-b06x9ps779.webp",
+   "dfp-b0c2c9nhzw.webp",
+   "dfp-b0016hf5gk.webp",
+   "dfp-b00q98ypbm.webp",
+   "dfp-b08crpwqhb.webp",
+   "dfp-b0c1nnyjgb.webp",
+   "dfp-b0c6fckqml.webp",
+   "dfp-b0cwcpznkq.webp",
+   "dfp-b0dc91h3jk.webp",
+   "dfp-b0bzr6ybhk.webp"
+  ],
+  "Electronics": [
+   "dfp-b00eb4adqw.webp",
+   "dfp-b0gjtxvn9z.webp",
+   "dfp-b0f7z4qztt.webp",
+   "dfp-b0fqfb8fmg.webp",
+   "dfp-b0bfc7wq6r.webp",
+   "dfp-b0dch8vdxf.webp",
+   "dfp-b0dxy833hv.webp",
+   "dfp-b0djgdc3bd.webp",
+   "dfp-b0d6sx8vlq.webp",
+   "dfp-b0hjb69gjl.webp"
+  ],
+  "Sports & Outdoors": [
+   "dfp-b0007zf4oa.webp",
+   "dfp-b0c3ztkrgx.webp",
+   "dfp-b01aah8cma.webp",
+   "dfp-b0gpskqn1d.webp",
+   "dfp-b08d66hcxw.webp"
+  ],
+  "New Releases": [
+   "dfp-b0hvpc1pm9.webp",
+   "dfp-b0hm9mssl1.webp",
+   "dfp-b0hc7bqsh2.webp",
+   "dfp-b0hld9wfkd.webp",
+   "dfp-b0hhg71sx9.webp",
+   "dfp-b0hhm7bvz9.webp",
+   "dfp-b0hftdpf8n.webp",
+   "dfp-b0hgtmx8zf.webp",
+   "dfp-b0hq6tfvrp.webp",
+   "dfp-b0gmpbcjqr.webp"
+  ],
+  "Computers & Accessories": [
+   "dfp-b09prb1mzm.webp",
+   "dfp-b0dxjqt19b.webp",
+   "dfp-b0gr6fhgxx.webp",
+   "dfp-b08h8zlkkk.webp",
+   "dfp-b0gr1jtfp8.webp",
+   "dfp-b0fb8qb54f.webp",
+   "dfp-b0874m3kw4.webp",
+   "dfp-b0flb3d1m9.webp"
+  ],
+  "Health & Household": [
+   "dfp-b00ntch52w.webp",
+   "dfp-b079vp6dh5.webp",
+   "dfp-b0ctd3m2hd.webp",
+   "dfp-b01napq4qp.webp",
+   "dfp-b09nf7rlyh.webp",
+   "dfp-b0035lcfnq.webp",
+   "dfp-b083jhccv2.webp"
+  ]
+ }
+}

@@ -271,18 +271,23 @@ h1,h2,h3,p{margin:0}
 }
 .thumb-link{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-decoration:none}
 .thumb .art{width:82%; height:82%; transition:transform .28s ease}
+/* editorial real photo (Unsplash) — fills the thumb, crops 1:1 and 4:3 cleanly */
+.thumb .photo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; transition:transform .45s cubic-bezier(.22,.61,.36,1); background:#F4F0EA}
+.thumb::after{content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg, rgba(20,16,12,.10) 0%, rgba(20,16,12,0) 26%, rgba(20,16,12,0) 70%, rgba(20,16,12,.26) 100%)}
 .card:hover .thumb .art, .fcard:hover .thumb .art{transform:scale(1.045)}
+.card:hover .thumb .photo, .fcard:hover .thumb .photo{transform:scale(1.045)}
 .ribbon{
   position:absolute; left:7px; top:7px; z-index:2; display:inline-flex; align-items:center; gap:4px;
   padding:3px 7px; border-radius:999px; white-space:nowrap;
   background:linear-gradient(135deg,#F5D88F 0%, #DCA945 70%, #D49B2A 100%); color:#1C1917;
   font-size:9px; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
-  box-shadow:0 5px 12px -7px rgba(150,104,20,.8);
+  box-shadow:0 5px 12px -7px rgba(150,104,20,.8), 0 0 0 1px rgba(255,255,255,.38), 0 1px 3px rgba(20,16,12,.35);
 }
 .ribbon.ribbon-top{background:linear-gradient(120deg,#F6D480 0%, #D9A33C 48%, #C96A54 115%)}
 .cat-tag{
   position:absolute; right:7px; bottom:7px; z-index:2; max-width:calc(100% - 14px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-  padding:2px 7px; border-radius:999px; background:rgba(255,255,255,.82); border:1px solid rgba(28,25,23,.06);
+  padding:2px 7px; border-radius:999px; background:rgba(255,255,255,.93); border:1px solid rgba(28,25,23,.08);
+  box-shadow:0 1px 4px rgba(20,16,12,.18);
   color:var(--muted); font-size:8.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
   -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
 }
@@ -525,7 +530,7 @@ h1,h2,h3,p{margin:0}
   <div class="wrap">
     <p class="foot-brand">Daily Finds <em>Picks</em></p>
     <p class="foot-note">Daily Finds Picks is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. <span class="disc">As an Amazon Associate I earn from qualifying purchases.</span></p>
-    <p class="foot-note">Prices, ranks, ratings and review counts change frequently. Nothing on this page is a quoted price — use the “Check price on Amazon” button on any card to see today’s price and availability on Amazon. Snapshot captured <span id="foot-updated">Dec 27, 2026 · 08:35 KST</span>. Product illustrations are original artwork by Daily Finds Picks — they are not official product photographs. Product names and trademarks belong to their respective owners.</p>
+    <p class="foot-note">Prices, ranks, ratings and review counts change frequently. Nothing on this page is a quoted price — use the “Check price on Amazon” button on any card to see today’s price and availability on Amazon. Snapshot captured <span id="foot-updated">Dec 27, 2026 · 08:35 KST</span>. Lifestyle photos are representative editorial images from Unsplash (free commercial license) — they are not official product photographs. Official product images sync via the Amazon Creators API upon eligibility. Product names and trademarks belong to their respective owners. Photo credits: <a href="images/CREDITS.json" style="color:inherit; text-decoration:underline">images/CREDITS.json</a>.</p>
     <p class="foot-note">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Daily Finds Picks is an independent affiliate site and is not Amazon.com.</p>
     <nav class="foot-links" aria-label="Footer">
       <a href="#browse">All finds</a>
@@ -1911,17 +1916,25 @@ var ART = G;
            '<span>Check price on Amazon</span><span class="arrow" aria-hidden="true">→</span></a>';
   }
 
-  function thumbHtml(it, cls) {
+  function photoHtml(it, idx) {
+    if (it.photo) {
+      var eager = idx != null && idx < 8;
+      return '<img class="photo" src="' + esc(it.photo) + '" alt="" width="600" height="600" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async"' + (idx != null && idx < 4 ? ' fetchpriority="high"' : '') + '>';
+    }
+    return ART.svg(it);
+  }
+
+  function thumbHtml(it, idx) {
     return '<div class="thumb">' +
         ribbonHtml(it) +
-        '<a class="thumb-link" href="' + esc(it.affiliate_url) + '" target="_blank" rel="nofollow sponsored noopener" tabindex="-1" aria-hidden="true">' + ART.svg(it) + '</a>' +
+        '<a class="thumb-link" href="' + esc(it.affiliate_url) + '" target="_blank" rel="nofollow sponsored noopener" tabindex="-1" aria-hidden="true">' + photoHtml(it, idx) + '</a>' +
         '<span class="cat-tag">' + esc(it.category) + '</span>' +
       '</div>';
   }
 
-  function cardHtml(it) {
+  function cardHtml(it, idx) {
     return '<article class="card cat-' + slugify(it.category) + '">' +
-      thumbHtml(it) +
+      thumbHtml(it, idx) +
       '<div class="card-body">' +
         '<h3 class="card-name" title="' + esc(it.short_name) + '">' + esc(it.short_name) + '</h3>' +
         '<div class="rating-row">' + ratingHtml(it) + '</div>' +

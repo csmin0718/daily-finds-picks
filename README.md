@@ -5,8 +5,9 @@
 A 100% English, mobile-first shopping hub that curates the **24-Hour Amazon Best Sellers** into a bright
 boutique-style shop grid of practical physical products. Static site (GitHub Pages), no build step, no backend.
 
-- `index.html` — the whole page (HTML + CSS + vanilla JS + the original studio product illustrations; loads `products.json` at runtime)
-- `products.json` — today's catalog (the **only** file a daily automation round needs to overwrite)
+- `index.html` — the whole page (HTML + CSS + vanilla JS; cards render `photo` from `products.json`, with the original SVG illustrations kept as a no-photo fallback; loads `products.json` at runtime)
+- `products.json` — today's catalog (the **only** file a daily automation round needs to overwrite; every item carries `photo` + `photo_credit`)
+- `images/` — 109 local 600×600 WebP editorial photos (`dfp-{asin}.webp`), `photos.json` (ASIN → photo map + category fallbacks used by `build_products.py`) and `CREDITS.json` (Unsplash photo pages / photographers)
 - `og-image.png` — 1200×630 social card (regenerate with `scripts/make_og.py`)
 - `favicon.svg`, `robots.txt`, `sitemap.xml`, `.nojekyll`
 
@@ -27,8 +28,12 @@ boutique-style shop grid of practical physical products. Static site (GitHub Pag
   Amazon's Associates Program IP License only permits product images obtained through the **Creators API**
   (the PA-API successor), and Amazon removed SiteStripe's Image options in Dec 2023. Creators API access
   needs an approved Associates account with 10 qualifying sales in the trailing 30 days; until then every
-  card uses an **original studio product illustration** drawn by us in inline SVG (one per product type,
-  mapped by ASIN with keyword fallbacks for new arrivals — no external image requests, no licensing risk).
+  card uses a **representative editorial photo from Unsplash** (Unsplash License — free for commercial use,
+  no attribution required), downloaded, resized to 600×600 WebP and served locally from `images/` (no
+  external hotlinks, `loading="lazy"` below the fold). The footer states plainly that these are
+  representative lifestyle photos, not official product photographs, and that official product images
+  sync via the Amazon Creators API once eligible. `images/photos.json` maps ASIN → photo; a brand-new
+  ASIN falls back to an unused photo from the same category (inline SVG studio illustration if none left).
   No Amazon logo or brand mark is used — only the plain-text factual name "Amazon" (e.g. "Check price on Amazon").
 - `tag=formdwire-20` and the Books category are rejected by the build validation.
 
@@ -49,7 +54,9 @@ curl -s  https://csmin0718.github.io/daily-finds-picks/products.json | python3 -
 ```
 
 `build_products.py` exits non-zero (and `publish.sh` stops) if any guard fails, so a bad snapshot can
-never be pushed.
+never be pushed. `build_products.py` also re-attaches the local `photo` field on every rebuild
+(`images/photos.json` → by ASIN, then unused same-category photo fallback), so photos survive daily
+snapshot swaps without any extra step. To refresh photos only: `python3 scripts/build_products.py --photos-only --write`.
 
 ## Local preview
 
