@@ -71,6 +71,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--updated", default="Dec 27, 2026")
     ap.add_argument("--count", default="49")
+    ap.add_argument("--cats", default="6")
     args = ap.parse_args()
 
     img = Image.new("RGB", (W, H), BG)
@@ -100,7 +101,7 @@ def main():
     # three stat columns
     stats = [
         (args.count, "PRODUCT PAGES VERIFIED"),
-        ("6", "CATEGORIES · NO BOOKS"),
+        (str(args.cats), "CATEGORIES · NO BOOKS"),
         ("DAILY", "FRESH BEST-SELLER EDIT"),
     ]
     col_x = [72, 452, 790]

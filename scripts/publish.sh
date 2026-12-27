@@ -14,7 +14,7 @@ if [[ -n "$CATALOG" ]]; then
 fi
 
 # keep sitemap lastmod, OG card date and footer snapshot in sync with products.json
-IFS=$'\t' read -r ISO DATE_LABEL DATE_SHORT COUNT <<<"$(python3 - <<'PY'
+IFS=$'\t' read -r ISO DATE_LABEL DATE_SHORT COUNT CATS <<<"$(python3 - <<'PY'
 import json
 d = json.load(open('products.json'))
 print('\t'.join([
@@ -22,11 +22,12 @@ print('\t'.join([
     d.get('updated_label') or '',
     d.get('updated_short') or 'Jan 1, 2000',
     str(d['count']),
+    str(len(d.get('categories') or [])),
 ]))
 PY
 )"
 
-echo "snapshot: $ISO | $DATE_LABEL | count $COUNT"
+echo "snapshot: $ISO | $DATE_LABEL | count $COUNT | categories $CATS"
 
 python3 - "$ISO" <<'PY'
 import pathlib, re, sys
@@ -36,7 +37,7 @@ if p.exists():
     p.write_text(re.sub(r'<lastmod>[^<]*</lastmod>', f'<lastmod>{iso}</lastmod>', p.read_text()))
 PY
 
-python3 scripts/make_og.py --updated "$DATE_SHORT" --count "$COUNT"
+python3 scripts/make_og.py --updated "$DATE_SHORT" --count "$COUNT" --cats "$CATS"
 
 git add -A
 if git diff --cached --quiet; then
