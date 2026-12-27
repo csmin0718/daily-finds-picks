@@ -85,8 +85,8 @@ def background():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--updated", default="Dec 27, 2026")
-    ap.add_argument("--count", default="109")
-    ap.add_argument("--cats", default="11")
+    ap.add_argument("--count", default="104")
+    ap.add_argument("--cats", default="3")
     args = ap.parse_args()
 
     img = background()
@@ -94,7 +94,7 @@ def main():
 
     # kicker
     d.rounded_rectangle([72, 84, 116, 89], radius=3, fill=GOLD_BRIGHT)
-    spaced(d, (132, 74), "AMAZON BEST SELLERS  ·  CURATED DAILY", F(SANS_B, 21), GOLD, gap=2.2)
+    spaced(d, (132, 74), "AMAZON BEST SELLERS  ·  WOMEN'S K-BEAUTY & BEAUTY TOOLS", F(SANS_B, 20), GOLD, gap=1.8)
 
     # title
     f_title = F(SERIF_B, 108)
@@ -105,7 +105,7 @@ def main():
     d.text((x, y), "Picks", font=f_title_i, fill=GOLD)
 
     # tagline
-    d.text((72, 256), "24-Hour Amazon Best Sellers & Practical Everyday Finds", font=F(SANS_R, 32), fill=INK_2)
+    d.text((72, 256), "Curated Women's K-Beauty & Beauty Tools", font=F(SANS_R, 34), fill=INK_2)
 
     # thin rule
     d.line([72, 334, 1128, 334], fill=RULE, width=2)

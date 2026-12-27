@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Daily Finds Picks — Amazon Best Sellers &amp; Top K-Beauty Picks</title>
-<meta name="description" content="Daily Finds Picks curates Amazon Best Sellers into one bright, boutique-style shop grid — half K-Beauty skincare and makeup bestsellers, half practical everyday finds in luxury beauty, kitchen, home, auto, tech and outdoors, each linked straight to Amazon. No prices quoted here: tap through to check the current price on Amazon.">
+<title>Daily Finds Picks — Curated Women's K-Beauty &amp; Beauty Tools</title>
+<meta name="description" content="Daily Finds Picks curates today’s Amazon Best Sellers into one bright, boutique-style shop grid for women’s beauty — Korean K-Beauty skincare and makeup bestsellers, beauty tools and devices, and luxury beauty. Every product page verified, every pick linked straight to Amazon. No prices quoted here: tap through to check the current price on Amazon.">
 <link rel="canonical" href="https://csmin0718.github.io/daily-finds-picks/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#C7B2E2">
@@ -14,19 +14,19 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daily Finds Picks">
-<meta property="og:title" content="Daily Finds Picks — Amazon Best Sellers &amp; Top K-Beauty Picks">
-<meta property="og:description" content="A bright daily edit of Amazon Best Sellers: half K-Beauty skincare and makeup bestsellers, half practical finds in luxury beauty, kitchen, home, auto, tech and outdoors — every product page verified, every link straight to Amazon.">
+<meta property="og:title" content="Daily Finds Picks — Curated Women's K-Beauty &amp; Beauty Tools">
+<meta property="og:description" content="A bright daily edit of Amazon Best Sellers for women: Korean K-Beauty skincare and makeup, beauty tools and devices, and luxury beauty — every product page verified, every link straight to Amazon.">
 <meta property="og:url" content="https://csmin0718.github.io/daily-finds-picks/">
 <meta property="og:image" content="https://csmin0718.github.io/daily-finds-picks/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Daily Finds Picks — Amazon Best Sellers &amp; Top K-Beauty Picks">
+<meta property="og:image:alt" content="Daily Finds Picks — Curated Women's K-Beauty &amp; Beauty Tools">
 <meta property="og:locale" content="en_US">
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Daily Finds Picks — Amazon Best Sellers &amp; Top K-Beauty Picks">
-<meta name="twitter:description" content="A bright daily edit of Amazon Best Sellers: half K-Beauty skincare and makeup bestsellers, half practical finds in luxury beauty, kitchen, home, auto, tech and outdoors — every product page verified, every link straight to Amazon.">
+<meta name="twitter:title" content="Daily Finds Picks — Curated Women's K-Beauty &amp; Beauty Tools">
+<meta name="twitter:description" content="A bright daily edit of Amazon Best Sellers for women: Korean K-Beauty skincare and makeup, beauty tools and devices, and luxury beauty — every product page verified, every link straight to Amazon.">
 <meta name="twitter:image" content="https://csmin0718.github.io/daily-finds-picks/og-image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,9 +38,9 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Daily Finds Picks",
-  "alternateName": "Daily Finds Picks — Amazon Best Sellers & Top K-Beauty",
+  "alternateName": "Daily Finds Picks — Curated Women's K-Beauty & Beauty Tools",
   "url": "https://csmin0718.github.io/daily-finds-picks/",
-  "description": "A bright daily edit of Amazon Best Sellers: half K-Beauty skincare and makeup bestsellers, half practical everyday finds in luxury beauty, kitchen, home, auto, tech and outdoors, linked straight to Amazon.",
+  "description": "A bright daily edit of Amazon Best Sellers for women: Korean K-Beauty skincare and makeup bestsellers, beauty tools and devices, and luxury beauty, linked straight to Amazon.",
   "inLanguage": "en",
   "publisher": { "@type": "Organization", "name": "Daily Finds Picks", "url": "https://csmin0718.github.io/daily-finds-picks/" }
 }
@@ -83,17 +83,8 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- category colour tokens (studio halo + accents) ---------- */
 .cat-k-beauty{--c:#C14E7E; --halo:#FBE8F1; --halo2:#FEF6FA}
+.cat-beauty-tools-and-devices{--c:#7A5EA8; --halo:#F1ECFA; --halo2:#FAF8FF}
 .cat-luxury-beauty{--c:#B84A6C; --halo:#FBE9EF; --halo2:#FEF7F9}
-.cat-kitchen-and-dining{--c:#B4702E; --halo:#FBEFDF; --halo2:#FFF9F1}
-.cat-automotive{--c:#3C5FA8; --halo:#EAF1FC; --halo2:#F6FAFF}
-.cat-home-and-kitchen{--c:#3E7C63; --halo:#EAF4EE; --halo2:#F6FCF8}
-.cat-clothing-shoes-and-jewelry{--c:#7757B8; --halo:#F1ECFB; --halo2:#FAF8FF}
-.cat-new-releases{--c:#2B8D93; --halo:#E9F6F7; --halo2:#F6FDFD}
-.cat-electronics{--c:#3D6FD1; --halo:#EAF1FD; --halo2:#F6FAFF}
-.cat-computers-and-accessories{--c:#5658B8; --halo:#EDEEFB; --halo2:#F8F8FF}
-.cat-office-products{--c:#2E8078; --halo:#E9F5F3; --halo2:#F6FCFB}
-.cat-health-and-household{--c:#3D8B56; --halo:#EBF5EE; --halo2:#F7FDF9}
-.cat-sports-and-outdoors{--c:#C2633A; --halo:#FDEEE4; --halo2:#FFF8F2}
 
 /* ---------- pastel purple (lavender) luxury header ---------- */
 .site-head{
@@ -225,20 +216,20 @@ h1,h2,h3,p{margin:0}
 .rating-val{font-weight:700; color:var(--ink-2); margin-left:1px}
 .reviews{color:var(--muted); font-weight:500}
 
-/* ---------- CTA button (champagne gold) ---------- */
+/* ---------- CTA button (Oriental Blue) ---------- */
 .cta{
   display:flex; align-items:center; justify-content:center; gap:4px; width:100%;
   height:31px; padding:0 8px; border-radius:999px; text-decoration:none; white-space:nowrap;
-  font-weight:700; font-size:11.5px; letter-spacing:.005em; color:#1C1917;
-  background:linear-gradient(135deg,#EFCD79 0%, #DBA944 55%, #D49B2A 100%);
-  box-shadow:0 8px 16px -10px rgba(178,124,30,.75), inset 0 1px 0 rgba(255,255,255,.5);
+  font-weight:700; font-size:11.5px; letter-spacing:.005em; color:#FFFFFF;
+  background:linear-gradient(135deg,#1E557B 0%, #1A4D70 55%, #143F5E 100%);
+  box-shadow:0 8px 16px -10px rgba(20,63,94,.78), inset 0 1px 0 rgba(255,255,255,.22);
   transition:background .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease;
 }
 .cta .arrow{font-size:12px; line-height:1; transition:transform .2s ease}
-.cta:hover{background:var(--ink); color:#F1D28A; box-shadow:0 10px 20px -10px rgba(28,25,23,.55); transform:translateY(-1px)}
+.cta:hover{background:linear-gradient(135deg,#12364F 0%, #12364F 100%); color:#FFFFFF; box-shadow:0 10px 20px -10px rgba(18,54,79,.6); transform:translateY(-1px)}
 .cta:hover .arrow{transform:translateX(3px)}
 .cta:active{transform:translateY(0)}
-.cta:focus-visible{outline:2px solid var(--gold-3); outline-offset:2px}
+.cta:focus-visible{outline:2px solid #1E557B; outline-offset:2px}
 
 /* ---------- browse + shop grid ---------- */
 .browse{padding:12px 0 24px; scroll-margin-top:calc(var(--head-h, 112px) + 8px)}
@@ -246,6 +237,8 @@ h1,h2,h3,p{margin:0}
 .browse-head .kicker{display:none}
 .browse-head h2{font-family:var(--serif); font-weight:600; font-size:19px; line-height:1.15; letter-spacing:-.015em}
 .browse-head .sec-sub{margin-top:4px}
+.score-legend{margin-top:3px; font-size:10.5px; line-height:1.45; color:var(--muted); max-width:70ch}
+.score-legend .lg-stars{color:var(--gold); letter-spacing:.5px; font-size:10px}
 #result-summary{font-size:11.5px; color:var(--muted); margin:0}
 #result-summary b{color:var(--ink-2); font-weight:700}
 .grid{display:grid; gap:8px; grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -274,11 +267,31 @@ h1,h2,h3,p{margin:0}
 .thumb .art{width:82%; height:82%; transition:transform .28s ease}
 /* editorial real photo (Unsplash) — fills the thumb, crops 1:1 and 4:3 cleanly */
 .thumb .photo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; transition:transform .45s cubic-bezier(.22,.61,.36,1); background:#F4F0EA}
-.thumb::after{content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg, rgba(20,16,12,.10) 0%, rgba(20,16,12,0) 26%, rgba(20,16,12,0) 70%, rgba(20,16,12,.26) 100%)}
+.thumb::after{content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg, rgba(20,16,12,0) 0%, rgba(20,16,12,0) 58%, rgba(20,16,12,.30) 100%)}
 .card:hover .thumb .art, .fcard:hover .thumb .art{transform:scale(1.045)}
 .card:hover .thumb .photo, .fcard:hover .thumb .photo{transform:scale(1.045)}
+/* v7.1 — luxury editorial band at the top of every photo + Editor's Score overlay */
+.edit-band{
+  position:absolute; left:0; right:0; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:6px;
+  padding:5px 8px 14px; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,253,249,.96) 0%, rgba(255,253,249,.88) 58%, rgba(255,253,249,0) 100%);
+}
+.edit-title{font-family:var(--serif); font-style:italic; font-weight:600; font-size:11px; letter-spacing:.01em; line-height:1.1; color:#2A1F38; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.edit-brand{flex:0 1 auto; max-width:33%; font-size:7px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:#6B4E93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.1}
+.escore{
+  position:absolute; left:7px; bottom:7px; z-index:2; display:inline-flex; flex-direction:column; align-items:flex-start; gap:2px;
+  max-width:calc(100% - 14px); padding:4px 8px; border-radius:12px;
+  background:rgba(255,253,249,.94); border:1px solid rgba(212,155,42,.5);
+  box-shadow:0 1px 4px rgba(20,16,12,.22); color:#2A1F38; line-height:1;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+.es-meta{display:inline-flex; align-items:baseline; gap:4px; white-space:nowrap; max-width:100%; overflow:hidden}
+.es-stars{position:relative; display:inline-block; font-size:9px; letter-spacing:.4px; color:#E7DFCF; white-space:nowrap; flex:0 0 auto}
+.es-fg{position:absolute; left:0; top:0; height:100%; overflow:hidden; color:#D49B2A; white-space:nowrap}
+.es-val{font-weight:800; font-size:11px; letter-spacing:.01em; flex:0 0 auto}
+.es-label{font-size:6.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#6B4E93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .ribbon{
-  position:absolute; left:7px; top:7px; z-index:2; display:inline-flex; align-items:center; gap:4px;
+  position:absolute; left:7px; top:27px; z-index:2; display:inline-flex; align-items:center; gap:4px;
   padding:3px 7px; border-radius:999px; white-space:nowrap;
   background:linear-gradient(135deg,#F5D88F 0%, #DCA945 70%, #D49B2A 100%); color:#1C1917;
   font-size:9px; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
@@ -305,7 +318,15 @@ h1,h2,h3,p{margin:0}
 .card-body .cta{margin-top:4px}
 
 @media(min-width:640px){
-  .ribbon{left:12px; top:12px; padding:5px 10px; font-size:10.5px}
+  .edit-band{padding:7px 12px 20px}
+  .edit-title{font-size:13px}
+  .edit-brand{font-size:8px; max-width:36%}
+  .fcard .edit-title{font-size:12.5px}
+  .escore{left:12px; bottom:12px; padding:5px 10px; gap:3px; border-radius:13px; max-width:calc(100% - 24px)}
+  .es-stars{font-size:10.5px}
+  .es-val{font-size:13px}
+  .es-label{font-size:7.5px}
+  .ribbon{left:12px; top:37px; padding:5px 10px; font-size:10.5px}
   .cat-tag{right:12px; bottom:12px; font-size:9.5px; padding:4px 9px}
   .card-body{gap:6px; padding:13px 14px 14px}
   .card-name{font-size:15px; line-height:1.32; min-height:2.64em}
@@ -317,6 +338,11 @@ h1,h2,h3,p{margin:0}
   .thumb .art{width:80%; height:80%}
 }
 @media(min-width:1024px){
+  .edit-title{font-size:15px}
+  .edit-brand{font-size:9px}
+  .es-stars{font-size:11.5px}
+  .es-val{font-size:14.5px}
+  .es-label{font-size:8px}
   .card-body{padding:15px 16px 16px}
   .card-name{font-size:15.5px}
   .card-hl{font-size:13px}
@@ -443,19 +469,19 @@ h1,h2,h3,p{margin:0}
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <div class="hero-topline">
-          <p class="hero-eyebrow">Amazon Best Sellers · Curated Daily</p>
+          <p class="hero-eyebrow">Amazon Best Sellers · Women’s K-Beauty &amp; Beauty Tools</p>
           <p class="hero-disclosure" role="note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
             <span>As an Amazon Associate I earn from qualifying purchases.</span>
           </p>
         </div>
-        <h1 id="hero-title">Today’s best sellers, <em>chosen with care.</em></h1>
-        <p class="hero-sub">Amazon Best Sellers &amp; Top K-Beauty Picks — half Korean skincare &amp; makeup bestsellers, half practical everyday finds. Every product page verified, every pick linked straight to Amazon. No prices quoted here: tap any card to see today’s price on Amazon.</p>
-        <p class="hero-inline" id="hero-inline">120 verified picks · 9 categories · Updated Dec 27</p>
+        <h1 id="hero-title">Women’s beauty bestsellers, <em>chosen with care.</em></h1>
+        <p class="hero-sub">Curated Women’s K-Beauty &amp; Beauty Tools — Korean skincare and makeup bestsellers, beauty tools and devices, and luxury beauty, all for women. Every product page verified, every pick linked straight to Amazon. No prices quoted here: tap any card to see today’s price on Amazon.</p>
+        <p class="hero-inline" id="hero-inline">104 verified picks · 3 categories · Updated Dec 27</p>
       </div>
       <ul class="hero-stats" aria-label="Today’s snapshot">
-        <li><b id="stat-count">120</b><span>verified picks</span></li>
-        <li><b id="stat-cats">9</b><span>categories</span></li>
+        <li><b id="stat-count">104</b><span>verified picks</span></li>
+        <li><b id="stat-cats">3</b><span>categories</span></li>
         <li><b id="stat-updated">Dec 27</b><span>latest snapshot</span></li>
       </ul>
     </div>
@@ -468,8 +494,9 @@ h1,h2,h3,p{margin:0}
         <div>
           <p class="kicker">The full edit</p>
           <h2 id="browse-title">Every find, ranked by today’s best sellers</h2>
+          <p class="score-legend"><span class="lg-stars" aria-hidden="true">★★★★★★★★★☆</span> Editor’s Score 9.0–9.5 / 10 — curated editorial ranking based on Amazon bestseller demand, not a customer review average.</p>
         </div>
-        <p id="result-summary" aria-live="polite">Showing 120 of 120 products</p>
+        <p id="result-summary" aria-live="polite">Showing 104 of 104 products</p>
       </div>
       <div class="grid" id="grid">
         <p class="loading">Loading today’s finds…</p>
@@ -482,9 +509,9 @@ h1,h2,h3,p{margin:0}
   <section class="featured" id="featured" aria-labelledby="featured-title">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker">Today’s Top 5 · K-Beauty edit</p>
-        <h2 id="featured-title">5 K-Beauty Bestsellers People Are Buying This Week</h2>
-        <p class="sec-sub">Hand-picked from today’s Amazon best-seller lists — the K-beauty skincare people keep reordering. No price is quoted here: tap any card to check the current price on Amazon.</p>
+        <p class="kicker">Today’s Top 5 · Women’s K-Beauty &amp; Tools edit</p>
+        <h2 id="featured-title">5 Women’s K-Beauty &amp; Beauty Tools People Are Buying This Week</h2>
+        <p class="sec-sub">Hand-picked from today’s Amazon best-seller lists — Korean K-beauty skincare plus the beauty tools women keep repurchasing. No price is quoted here: tap any card to check the current price on Amazon.</p>
       </div>
       <div class="featured-grid" id="featured-grid">
         <p class="loading">Loading today’s featured picks…</p>
@@ -532,6 +559,7 @@ h1,h2,h3,p{margin:0}
     <p class="foot-brand">Daily Finds <em>Picks</em></p>
     <p class="foot-note">Daily Finds Picks is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. <span class="disc">As an Amazon Associate I earn from qualifying purchases.</span></p>
     <p class="foot-note">Prices, ranks, ratings and review counts change frequently. Nothing on this page is a quoted price — use the “Check price on Amazon” button on any card to see today’s price and availability on Amazon. Snapshot captured <span id="foot-updated">Dec 27, 2026 · 08:35 KST</span>. Lifestyle photos are representative editorial images from Unsplash (free commercial license) — they are not official product photographs. Official product images sync via the Amazon Creators API upon eligibility. Product names and trademarks belong to their respective owners. Photo credits: <a href="images/CREDITS.json" style="color:inherit; text-decoration:underline">images/CREDITS.json</a>.</p>
+    <p class="foot-note">Editor’s Scores (9.0–9.5 out of 10) reflect curated editorial ranking based on bestseller demand and category rank, not verified customer review averages. The customer rating shown under each product name is the Amazon rating captured in today’s snapshot.</p>
     <p class="foot-note">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Daily Finds Picks is an independent affiliate site and is not Amazon.com.</p>
     <nav class="foot-links" aria-label="Footer">
       <a href="#browse">All finds</a>
@@ -1925,11 +1953,37 @@ var ART = G;
     return ART.svg(it);
   }
 
+  function editTitle(it) {
+    if (it.category === 'K-Beauty') return 'K-Beauty Edit';
+    if (it.category === 'Luxury Beauty') return 'Luxury Beauty Edit';
+    if (it.category === 'Beauty Tools & Devices') return 'Beauty Tools Edit';
+    return 'Curated Edit';
+  }
+
+  /* Editor's Score — curated editorial ranking from bestseller demand / category rank.
+     Never presented as an Amazon customer rating. 9.0 baseline, 9.5 for the overall
+     top 10 or a category #1 bestseller. */
+  function editorScore(it) {
+    var s = 9.0;
+    if (it.rank === 1 || (it.sort_rank != null && it.sort_rank <= 10)) s = 9.5;
+    return s;
+  }
+
+  function escoreHtml(it) {
+    var s = editorScore(it);
+    var pct = (s / 10) * 100;
+    var ten = '★★★★★★★★★★';
+    return '<div class="escore" role="img" aria-label="Editor\'s score ' + s.toFixed(1) + ' out of 10 — curated editorial ranking based on bestseller demand, not a customer review average" title="Editor\'s Score: curated editorial ranking based on bestseller demand, not verified customer review averages.">' +
+      '<span class="es-stars" aria-hidden="true">' + ten + '<span class="es-fg" style="width:' + pct.toFixed(0) + '%">' + ten + '</span></span>' +
+      '<span class="es-meta"><b class="es-val">' + s.toFixed(1) + '</b><span class="es-label">Editor’s Score</span></span></div>';
+  }
+
   function thumbHtml(it, idx) {
     return '<div class="thumb">' +
+        '<div class="edit-band"><span class="edit-title">' + esc(editTitle(it)) + '</span><span class="edit-brand">' + esc(it.brand || '') + '</span></div>' +
         ribbonHtml(it) +
         '<a class="thumb-link" href="' + esc(it.affiliate_url) + '" target="_blank" rel="nofollow sponsored noopener" tabindex="-1" aria-hidden="true">' + photoHtml(it, idx) + '</a>' +
-        '<span class="cat-tag">' + esc(it.category) + '</span>' +
+        escoreHtml(it) +
       '</div>';
   }
 
