@@ -19,6 +19,7 @@ Guarantees enforced here (the script exits non-zero if any check fails):
 import argparse
 import datetime as dt
 import json
+import math
 import pathlib
 import re
 import sys
@@ -29,13 +30,88 @@ BANNED_CATEGORIES = ("Books",)
 HERO = pathlib.Path(__file__).resolve().parent.parent
 OUT = HERO / "products.json"
 
+# --- hero ordering: best-selling + high-commission items always first -------------
+# The first 1-2 rows of the hub (4 cards on a 390px phone, 8 cards on a 4-column
+# desktop) must ALWAYS show the top best sellers of the highest-commission
+# categories, whatever order a new daily snapshot arrives in.
+COMMISSION_RATES = {
+    "Luxury Beauty": 0.10,
+    "Kitchen & Dining": 0.045,
+    "Automotive": 0.045,
+    "Clothing, Shoes & Jewelry": 0.04,
+    "Office Products": 0.04,
+    "Home & Kitchen": 0.03,
+    "Sports & Outdoors": 0.03,
+    "Electronics": 0.03,
+    "New Releases": 0.03,  # mixed list - refined per source_category below
+    "Computers & Accessories": 0.025,
+    "Health & Household": 0.01,
+}
+NEW_RELEASE_SOURCE_RATES = {
+    "Kitchen & Dining": 0.045,
+    "Automotive": 0.045,
+    "Clothing, Shoes & Jewelry": 0.04,
+    "Home & Kitchen": 0.03,
+    "Beauty & Personal Care": 0.03,
+}
+HERO_ROTATION = ("Luxury Beauty", "Kitchen & Dining", "Automotive")  # 10% / 4.5% / 4.5%
+HERO_SLOTS = 8  # desktop: 4 columns x 2 rows; mobile (390px, 2 cols): first 4 = 2 rows
+
+
+def hero_score(item: dict, src_item: dict) -> float:
+    """Commission-weighted best-seller strength used for the All-items order."""
+    cat = item["category"]
+    if cat == "New Releases":
+        rate = NEW_RELEASE_SOURCE_RATES.get(src_item.get("source_category"), 0.03)
+        damp = 0.6  # brand-new items have no sales track record yet
+    else:
+        rate = COMMISSION_RATES.get(cat, 0.03)
+        damp = 1.0
+    rank = max(1, int(item["rank"]))
+    reviews = item.get("reviews") or 0
+    rating = item.get("rating") or 4.5
+    strength = (0.5 / math.sqrt(rank)) + math.log10(reviews + 10) / 5.0
+    score = rate * strength * (rating / 4.5) * damp
+    if item.get("first_post_top5"):
+        score *= 1.03  # today's featured Top 5 stay in the shop window
+    return score
+
+
+def hero_order(items: list) -> list:
+    """Order items: first HERO_SLOTS rotate across the 3 top-commission
+    best-seller lists (Luxury Beauty -> Kitchen & Dining -> Automotive), each
+    time taking its strongest remaining item; the rest follow by hero_score."""
+    pools = {}
+    for cat in HERO_ROTATION:
+        pool = [i for i in items if i["category"] == cat]
+        pool.sort(key=lambda i: (-i["_hero"], i["rank"]))
+        pools[cat] = pool
+    used, ordered = set(), []
+    cursor = {c: 0 for c in HERO_ROTATION}
+    turn = 0
+    while len(ordered) < min(HERO_SLOTS, len(items)):
+        cat = HERO_ROTATION[turn % len(HERO_ROTATION)]
+        turn += 1
+        while cursor[cat] < len(pools[cat]) and pools[cat][cursor[cat]]["asin"] in used:
+            cursor[cat] += 1
+        if cursor[cat] < len(pools[cat]):
+            it = pools[cat][cursor[cat]]
+            cursor[cat] += 1
+            used.add(it["asin"])
+            ordered.append(it)
+        if turn > 1000:
+            break
+    rest = [i for i in items if i["asin"] not in used]
+    rest.sort(key=lambda i: (-i["_hero"], i["rank"]))
+    return ordered + rest
+
 
 def build(src: dict) -> dict:
     items_in = src.get("items") or []
     items = []
     for it in items_in:
         asin = str(it["asin"]).strip().upper()
-        items.append({
+        item = {
             "id": it.get("id"),
             "category": it["category"],
             "rank": it["rank"],
@@ -48,10 +124,20 @@ def build(src: dict) -> dict:
             "highlight_en": it.get("highlight_en", ""),
             "first_post_top5": bool(it.get("first_post_top5", False)),
             "verified_product_page": bool(it.get("verified_product_page", True)),
-        })
+        }
+        item["_hero"] = round(hero_score(item, it), 6)
+        items.append(item)
 
-    # keep catalog category order
-    categories = list(dict.fromkeys(i["category"] for i in items))
+    # hero order: best-selling / highest-commission items first (see hero_order)
+    if all("_hero" in i for i in items):
+        items = hero_order(items)
+        for n, it in enumerate(items, 1):
+            it["sort_rank"] = n
+    for it in items:
+        it.pop("_hero", None)
+
+    # keep the catalog's category order (commission-first) for the filter tabs
+    categories = list(dict.fromkeys(i["category"] for i in items_in))
     counts = {c: sum(1 for i in items if i["category"] == c) for c in categories}
 
     # roundup (featured top 5) — joined with item info by ASIN
@@ -128,6 +214,9 @@ def validate(out: dict) -> list:
         errs.append("banned category present")
     if any(not i.get("verified_product_page") for i in out["items"]):
         errs.append("unverified product present")
+    ranks = sorted(i.get("sort_rank") for i in out["items"])
+    if ranks != list(range(1, n + 1)):
+        errs.append("sort_rank is not a 1..N sequence")
     return errs
 
 

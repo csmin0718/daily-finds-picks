@@ -461,7 +461,7 @@ h1,h2,h3,p{margin:0}
       <div class="browse-head">
         <div>
           <p class="kicker">The full edit</p>
-          <h2 id="browse-title">Every find, sorted by category rank</h2>
+          <h2 id="browse-title">Every find, ranked by today’s best sellers</h2>
         </div>
         <p id="result-summary" aria-live="polite">Showing 109 of 109 products</p>
       </div>
@@ -1993,6 +1993,8 @@ var ART = G;
       var hay = (it.short_name + ' ' + it.category + ' ' + it.highlight_en + ' ' + it.asin + ' ' + it.rank_label).toLowerCase();
       return terms.every(function (t) { return hay.indexOf(t) !== -1; });
     }).sort(function (a, b) {
+      // All view: hero order from products.json (best sellers of the highest-commission categories first).
+      if (state.cat === 'All' && a.sort_rank != null && b.sort_rank != null) return a.sort_rank - b.sort_rank;
       var ci = DATA.categories.indexOf(a.category) - DATA.categories.indexOf(b.category);
       return ci !== 0 ? ci : (a.rank - b.rank);
     });
