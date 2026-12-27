@@ -33,9 +33,14 @@ PHOTO_MAP = HERO / "images" / "photos.json"
 
 # --- hero ordering: best-selling + high-commission items always first -------------
 # The first 1-2 rows of the hub (4 cards on a 390px phone, 8 cards on a 4-column
-# desktop) must ALWAYS show the top best sellers of the highest-commission
-# categories, whatever order a new daily snapshot arrives in.
+# desktop) alternate 50:50 between the top K-Beauty bestsellers and the top
+# high-commission global bestsellers (Luxury Beauty -> Kitchen -> Automotive first),
+# whatever order a new daily snapshot arrives in. The whole "All" view then keeps
+# alternating K-Beauty / global so the catalog stays ~50% K-Beauty everywhere.
+K_BEAUTY = "K-Beauty"  # K-beauty share rule: 48-52% of the catalog (see validate())
+K_BEAUTY_SHARE_RANGE = (0.48, 0.52)
 COMMISSION_RATES = {
+    "K-Beauty": 0.03,  # Beauty & Personal Care standard rate (Korean skincare)
     "Luxury Beauty": 0.10,
     "Kitchen & Dining": 0.045,
     "Automotive": 0.045,
@@ -79,32 +84,32 @@ def hero_score(item: dict, src_item: dict) -> float:
 
 
 def hero_order(items: list) -> list:
-    """Order items: first HERO_SLOTS rotate across the 3 top-commission
-    best-seller lists (Luxury Beauty -> Kitchen & Dining -> Automotive), each
-    time taking its strongest remaining item; the rest follow by hero_score."""
-    pools = {}
+    """Order items as a 50:50 K-Beauty / global zipper.
+
+    * K-Beauty pool: strongest K-Beauty bestsellers first (hero_score, then rank).
+    * Global pool: first the strongest item of each top-commission category in
+      rotation order (Luxury Beauty -> Kitchen & Dining -> Automotive), then every
+      remaining item by hero_score.
+    * The two pools are interleaved one by one, so rows 1-2 of the "All" view
+      (4 cards on a 390px phone, 8 on a 4-column desktop) hold 4 K-Beauty + 4 global
+      picks and the rest of the grid keeps alternating K-Beauty / global.
+    """
+    k_pool = sorted([i for i in items if i.get("is_kbeauty")], key=lambda i: (-i["_hero"], i["rank"]))
+    g_items = [i for i in items if not i.get("is_kbeauty")]
+    g_pool, used = [], set()
     for cat in HERO_ROTATION:
-        pool = [i for i in items if i["category"] == cat]
-        pool.sort(key=lambda i: (-i["_hero"], i["rank"]))
-        pools[cat] = pool
-    used, ordered = set(), []
-    cursor = {c: 0 for c in HERO_ROTATION}
-    turn = 0
-    while len(ordered) < min(HERO_SLOTS, len(items)):
-        cat = HERO_ROTATION[turn % len(HERO_ROTATION)]
-        turn += 1
-        while cursor[cat] < len(pools[cat]) and pools[cat][cursor[cat]]["asin"] in used:
-            cursor[cat] += 1
-        if cursor[cat] < len(pools[cat]):
-            it = pools[cat][cursor[cat]]
-            cursor[cat] += 1
-            used.add(it["asin"])
-            ordered.append(it)
-        if turn > 1000:
-            break
-    rest = [i for i in items if i["asin"] not in used]
-    rest.sort(key=lambda i: (-i["_hero"], i["rank"]))
-    return ordered + rest
+        pool = sorted([i for i in g_items if i["category"] == cat], key=lambda i: (-i["_hero"], i["rank"]))
+        if pool:
+            g_pool.append(pool[0])
+            used.add(pool[0]["asin"])
+    g_pool += sorted([i for i in g_items if i["asin"] not in used], key=lambda i: (-i["_hero"], i["rank"]))
+    ordered = []
+    for n in range(max(len(k_pool), len(g_pool))):
+        if n < len(k_pool):
+            ordered.append(k_pool[n])
+        if n < len(g_pool):
+            ordered.append(g_pool[n])
+    return ordered
 
 
 def load_photo_map() -> dict:
@@ -158,6 +163,9 @@ def build(src: dict) -> dict:
         item = {
             "id": it.get("id"),
             "category": it["category"],
+            "source_category": it.get("source_category") or it["category"],
+            "is_kbeauty": bool(it.get("is_kbeauty", False)),
+            "brand": it.get("brand") or "",
             "rank": it["rank"],
             "rank_label": it.get("rank_label") or f"#{it['rank']} in {it['category']}",
             "asin": asin,
@@ -166,6 +174,7 @@ def build(src: dict) -> dict:
             "rating": it.get("rating"),
             "reviews": it.get("reviews"),
             "highlight_en": it.get("highlight_en", ""),
+            "best_for": it.get("best_for") or "",
             "first_post_top5": bool(it.get("first_post_top5", False)),
             "verified_product_page": bool(it.get("verified_product_page", True)),
         }
@@ -183,9 +192,12 @@ def build(src: dict) -> dict:
     # local editorial photos (images/*.webp) — assigned after hero ordering so photos follow ASINs
     attach_photos(items)
 
-    # keep the catalog's category order (commission-first) for the filter tabs
+    # keep the catalog's category order (K-Beauty tab first, then commission-first) for the filter tabs
     categories = list(dict.fromkeys(i["category"] for i in items_in))
+    if K_BEAUTY in categories:
+        categories = [K_BEAUTY] + [c for c in categories if c != K_BEAUTY]
     counts = {c: sum(1 for i in items if i["category"] == c) for c in categories}
+    k_count = sum(1 for i in items if i.get("is_kbeauty"))
 
     # roundup (featured top 5) — joined with item info by ASIN
     by_asin = {i["asin"]: i for i in items}
@@ -223,6 +235,8 @@ def build(src: dict) -> dict:
         "updated_label": label,
         "updated_short": short,
         "count": len(items),
+        "kbeauty_count": k_count,
+        "kbeauty_share": round(k_count / len(items), 4) if items else 0.0,
         "categories": categories,
         "counts_by_category": counts,
         "roundup_title": src.get("first_post_roundup_title", ""),
@@ -267,6 +281,37 @@ def validate(out: dict) -> list:
     ranks = sorted(i.get("sort_rank") for i in out["items"])
     if ranks != list(range(1, n + 1)):
         errs.append("sort_rank is not a 1..N sequence")
+    # --- K-Beauty 50% rule + data completeness ------------------------------------
+    if any("is_kbeauty" not in i for i in out["items"]):
+        errs.append("is_kbeauty missing on some items")
+    kb = [i for i in out["items"] if i.get("is_kbeauty")]
+    for i in out["items"]:
+        if bool(i.get("is_kbeauty")) != (i["category"] == K_BEAUTY):
+            errs.append(f"is_kbeauty/category mismatch: {i['asin']}")
+    share = len(kb) / n if n else 0
+    lo, hi = K_BEAUTY_SHARE_RANGE
+    if not (lo <= share <= hi):
+        errs.append(f"K-Beauty share {share:.3f} outside {lo}-{hi}")
+    if K_BEAUTY not in out["categories"]:
+        errs.append("K-Beauty tab missing from categories")
+    elif out["categories"][0] != K_BEAUTY:
+        errs.append("K-Beauty tab must be first")
+    if out["counts_by_category"].get(K_BEAUTY) != len(kb):
+        errs.append("counts_by_category[K-Beauty] != kbeauty_count")
+    no_brand = [i["asin"] for i in out["items"] if not i.get("brand")]
+    if no_brand:
+        errs.append(f"brand missing: {no_brand[:5]}")
+    no_best = [i["asin"] for i in out["items"] if not i.get("best_for")]
+    if no_best:
+        errs.append(f"best_for missing: {no_best[:5]}")
+    # hero rows: first HERO_SLOTS cards alternate K-Beauty / global (50:50)
+    hero = sorted(out["items"], key=lambda i: i.get("sort_rank") or 0)[:HERO_SLOTS]
+    if len(hero) >= HERO_SLOTS:
+        flags = [bool(i.get("is_kbeauty")) for i in hero]
+        if sum(flags) * 2 != len(flags):
+            errs.append(f"hero slots not 50:50 K-Beauty: {flags}")
+        if any(flags[i] == flags[i - 1] for i in range(1, len(flags))):
+            errs.append(f"hero slots do not alternate: {flags}")
     return errs
 
 
@@ -298,6 +343,7 @@ def main() -> int:
         pathlib.Path(args.out).write_text(payload, encoding="utf-8")
         print(f"wrote {args.out} ({len(payload):,} bytes)")
     print(f"items={out['count']} categories={out['counts_by_category']} roundup={len(out['roundup'])} updated={out['updated_label']}")
+    print(f"K-Beauty={out['kbeauty_count']}/{out['count']} ({out['kbeauty_share']*100:.1f}%) · hero8={[(i['category'], i['brand']) for i in sorted(out['items'], key=lambda x: x['sort_rank'])[:8]]}")
     print(f"tag={ASSOCIATE_TAG} on {out['count']}/{out['count']} links · price keys: 0 · banned tags: 0")
     return 0
 

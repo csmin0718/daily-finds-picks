@@ -2,12 +2,16 @@
 
 **Live site:** https://csmin0718.github.io/daily-finds-picks/
 
-A 100% English, mobile-first shopping hub that curates the **24-Hour Amazon Best Sellers** into a bright
-boutique-style shop grid of practical physical products. Static site (GitHub Pages), no build step, no backend.
+A 100% English, mobile-first shopping hub that curates the **Amazon Best Sellers** into a bright
+boutique-style shop grid of practical physical products. **v6 edit (2026-12-27): the catalog is 50% K-Beauty** —
+60 verified Korean skincare & makeup bestsellers (own `K-Beauty` tab, first in the tab bar) plus 60
+top high-commission everyday bestsellers. The "All" grid alternates K-Beauty / global card by card,
+and the first 1-2 rows (4 mobile / 8 desktop) are 4 K-Beauty + 4 global picks. `build_products.py`
+enforces the 48-52% K-Beauty share on every rebuild. Static site (GitHub Pages), no build step, no backend.
 
 - `index.html` — the whole page (HTML + CSS + vanilla JS; cards render `photo` from `products.json`, with the original SVG illustrations kept as a no-photo fallback; loads `products.json` at runtime)
 - `products.json` — today's catalog (the **only** file a daily automation round needs to overwrite; every item carries `photo` + `photo_credit`)
-- `images/` — 109 local 600×600 WebP editorial photos (`dfp-{asin}.webp`), `photos.json` (ASIN → photo map + category fallbacks used by `build_products.py`) and `CREDITS.json` (Unsplash photo pages / photographers)
+- `images/` — 120 local 600×600 WebP editorial photos (`dfp-{asin}.webp`, 60 K-Beauty + 60 global), `photos.json` (ASIN → photo map + category fallbacks used by `build_products.py`) and `CREDITS.json` (Unsplash photo pages / photographers)
 - `og-image.png` — 1200×630 social card (regenerate with `scripts/make_og.py`)
 - `favicon.svg`, `robots.txt`, `sitemap.xml`, `.nojekyll`
 
