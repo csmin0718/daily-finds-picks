@@ -7,7 +7,7 @@
 <meta name="description" content="Daily Finds Picks curates the 24-hour Amazon Best Sellers into one bright, boutique-style shop grid — practical everyday finds in beauty, kitchen, home, auto, tech, office, health and outdoors, each linked straight to Amazon. No prices quoted here: tap through to check the current price on Amazon.">
 <link rel="canonical" href="https://csmin0718.github.io/daily-finds-picks/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#1E1A16">
+<meta name="theme-color" content="#C7B2E2">
 <meta name="author" content="Daily Finds Picks">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
@@ -94,46 +94,47 @@ h1,h2,h3,p{margin:0}
 .cat-health-and-household{--c:#3D8B56; --halo:#EBF5EE; --halo2:#F7FDF9}
 .cat-sports-and-outdoors{--c:#C2633A; --halo:#FDEEE4; --halo2:#FFF8F2}
 
-/* ---------- anchored espresso & gold header ---------- */
+/* ---------- pastel purple (lavender) luxury header ---------- */
 .site-head{
   position:sticky; top:0; z-index:70;
   background:#FFFDF9;
-  box-shadow:0 8px 24px rgba(28,25,23,.14), 0 1px 0 rgba(230,220,203,.85);
+  box-shadow:0 8px 24px rgba(76,53,107,.12), 0 1px 0 rgba(214,199,236,.85);
 }
 .head-bar{
   position:relative; z-index:2;
   background:
-    radial-gradient(560px 130px at 14% 50%, rgba(230,185,92,.13), rgba(230,185,92,0) 70%),
-    linear-gradient(90deg, #1E1A16 0%, #2B241C 55%, #1E1A16 100%);
-  border-bottom:2px solid rgba(212,155,42,.75);
-  box-shadow:0 6px 20px rgba(28,25,23,.16);
-  color:#FFFDF9;
+    radial-gradient(560px 130px at 14% 50%, rgba(255,255,255,.42), rgba(255,255,255,0) 70%),
+    radial-gradient(520px 140px at 88% 60%, rgba(122,84,174,.16), rgba(122,84,174,0) 72%),
+    linear-gradient(90deg, #C7B2E2 0%, #D5C4EC 52%, #BFA6DE 100%);
+  border-bottom:2px solid rgba(139,107,184,.55);
+  box-shadow:0 6px 20px rgba(76,53,107,.12);
+  color:#2A1F38;
 }
 .head-main{display:flex; align-items:center; gap:22px; height:68px}
-.brand{display:inline-flex; align-items:center; gap:11px; text-decoration:none; color:#FFFDF9; flex:0 0 auto; min-width:0}
-.brand-mark{width:38px; height:38px; flex:0 0 38px; filter:drop-shadow(0 2px 6px rgba(212,155,42,.38))}
+.brand{display:inline-flex; align-items:center; gap:11px; text-decoration:none; color:#2A1F38; flex:0 0 auto; min-width:0}
+.brand-mark{width:38px; height:38px; flex:0 0 38px; filter:drop-shadow(0 2px 6px rgba(76,53,107,.36))}
 .brand-text{display:inline-flex; flex-direction:column; gap:1px; min-width:0}
-.brand-name{font-family:var(--serif); font-size:22px; font-weight:700; letter-spacing:-.008em; line-height:1.08; white-space:nowrap; color:#FFFDF9}
-.brand-name em{font-style:italic; font-weight:600; color:#E6B95C}
-.brand-sub{display:inline-flex; align-items:center; gap:6px; font-size:9px; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:#E6B95C; line-height:1.2; white-space:nowrap}
-.brand-sub::before{content:""; width:14px; height:1px; background:linear-gradient(90deg, rgba(230,185,92,0), #E6B95C)}
+.brand-name{font-family:var(--serif); font-size:22px; font-weight:700; letter-spacing:-.008em; line-height:1.08; white-space:nowrap; color:#2A1F38}
+.brand-name em{font-style:italic; font-weight:600; color:#643B94}
+.brand-sub{display:inline-flex; align-items:center; gap:6px; font-size:9px; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:#4C356B; line-height:1.2; white-space:nowrap}
+.brand-sub::before{content:""; width:14px; height:1px; background:linear-gradient(90deg, rgba(76,53,107,0), #4C356B)}
 .search{position:relative; flex:1 1 auto; max-width:560px; margin:0 auto; min-width:0}
-.search > svg{position:absolute; left:15px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:#B4822A; pointer-events:none}
+.search > svg{position:absolute; left:15px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:#6D4C9E; pointer-events:none}
 #search{
-  width:100%; height:44px; border-radius:999px; border:1.5px solid #FFFDF9; background:#FFFFFF;
+  width:100%; height:44px; border-radius:999px; border:1.5px solid rgba(100,59,148,.18); background:#FFFFFF;
   padding:0 46px 0 42px; font:inherit; font-size:14px; color:var(--ink);
-  box-shadow:0 2px 10px rgba(0,0,0,.28), 0 0 0 1px rgba(230,185,92,.30); -webkit-appearance:none; appearance:none;
+  box-shadow:0 3px 12px rgba(76,53,107,.14); -webkit-appearance:none; appearance:none;
   transition:border-color .18s ease, box-shadow .18s ease;
 }
-#search::placeholder{color:#9A8F84}
-#search:focus{outline:none; border-color:#E6B95C; box-shadow:0 0 0 4px rgba(230,185,92,.32), 0 2px 12px rgba(0,0,0,.25)}
+#search::placeholder{color:#8C80A0}
+#search:focus{outline:none; border-color:#8B6BB8; box-shadow:0 0 0 4px rgba(122,84,174,.25), 0 3px 12px rgba(76,53,107,.14)}
 #search::-webkit-search-cancel-button, #search::-webkit-search-decoration{-webkit-appearance:none; display:none}
-.search-clear{position:absolute; right:7px; top:50%; transform:translateY(-50%); width:30px; height:30px; border-radius:50%; border:0; background:#F6EFE2; color:#3B342D; font-size:17px; line-height:1; cursor:pointer}
-.search-clear:hover{background:#EADFCB}
-.search-clear:focus-visible{outline:2px solid var(--gold-2); outline-offset:1px}
-.head-meta{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600; letter-spacing:.02em; color:rgba(255,253,249,.88); white-space:nowrap; flex:0 0 auto; padding:6px 12px; border-radius:999px; border:1px solid rgba(230,185,92,.38); background:rgba(255,253,249,.06)}
-.meta-dot{width:7px; height:7px; border-radius:50%; background:#E6B95C; box-shadow:0 0 0 3px rgba(230,185,92,.22)}
-.head-cats{position:relative; z-index:1; background:#FFFDF9; border-top:1px solid #E6DCCB; border-bottom:1px solid #E6DCCB; box-shadow:0 3px 10px rgba(28,25,23,.06)}
+.search-clear{position:absolute; right:7px; top:50%; transform:translateY(-50%); width:30px; height:30px; border-radius:50%; border:0; background:#EFE7FA; color:#3E2B57; font-size:17px; line-height:1; cursor:pointer}
+.search-clear:hover{background:#E3D8F5}
+.search-clear:focus-visible{outline:2px solid #8B6BB8; outline-offset:1px}
+.head-meta{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600; letter-spacing:.02em; color:#3E2B57; white-space:nowrap; flex:0 0 auto; padding:6px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.85); background:rgba(255,255,255,.68); box-shadow:0 2px 8px rgba(76,53,107,.10); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+.meta-dot{width:7px; height:7px; border-radius:50%; background:#7A54AE; box-shadow:0 0 0 3px rgba(122,84,174,.22)}
+.head-cats{position:relative; z-index:1; background:#FFFDF9; border-top:1px solid #E2D8F0; border-bottom:1px solid #E2D8F0; box-shadow:0 3px 10px rgba(76,53,107,.07)}
 .head-cats .wrap{position:relative}
 .head-cats .wrap::after{content:""; position:absolute; top:0; right:0; bottom:0; width:44px; pointer-events:none; background:linear-gradient(90deg, rgba(255,253,249,0), #FFFDF9 88%); transition:opacity .2s ease}
 .head-cats .wrap.at-end::after{opacity:0}
@@ -141,15 +142,15 @@ h1,h2,h3,p{margin:0}
 .tabs::-webkit-scrollbar{display:none}
 .tab{
   flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; cursor:pointer;
-  border:1px solid #DDD2BF; background:#FFFDF9; color:#3B342D;
+  border:1px solid #DCD0E8; background:#FFFDF9; color:#3E2B57;
   border-radius:999px; padding:6px 12px; font-size:13px; font-weight:600; letter-spacing:-.003em; line-height:1.2;
   transition:background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;
 }
-.tab .count{font-size:10.5px; font-weight:700; color:#776B5E; background:#F3ECE0; border-radius:999px; padding:2px 6px; line-height:1.2}
-.tab:hover{background:#F8F1E4; border-color:#C9B99C; color:#1C1917}
-.tab[aria-selected="true"]{background:linear-gradient(135deg, #D9A436, #B87F1E); color:#FFFDF9; border-color:#B87F1E; font-weight:700; text-shadow:0 1px 1px rgba(96,60,8,.35); box-shadow:0 3px 10px rgba(184,127,30,.32), inset 0 1px 0 rgba(255,255,255,.28)}
+.tab .count{font-size:10.5px; font-weight:700; color:#6E5D86; background:#F1EAFA; border-radius:999px; padding:2px 6px; line-height:1.2}
+.tab:hover{background:#F4EFFB; border-color:#BBA7DC; color:#2A1F38}
+.tab[aria-selected="true"]{background:linear-gradient(135deg, #8B6BB8, #6D4C9E); color:#FFFDF9; border-color:#6D4C9E; font-weight:700; text-shadow:0 1px 1px rgba(52,32,86,.35); box-shadow:0 3px 10px rgba(109,76,158,.32), inset 0 1px 0 rgba(255,255,255,.24)}
 .tab[aria-selected="true"] .count{background:rgba(255,253,249,.24); color:#FFFDF9}
-.tab:focus-visible{outline:2px solid var(--gold-2); outline-offset:2px}
+.tab:focus-visible{outline:2px solid #7A54AE; outline-offset:2px}
 
 @media(max-width:760px){
   .head-main{flex-wrap:wrap; height:auto; gap:4px 8px; padding-top:5px; padding-bottom:5px}
@@ -405,7 +406,7 @@ h1,h2,h3,p{margin:0}
   <div class="head-bar">
   <div class="wrap head-main">
     <a class="brand" href="#top" aria-label="Daily Finds Picks — top of page">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="brandGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D183"/><stop offset=".55" stop-color="#E6B95C"/><stop offset="1" stop-color="#C48B24"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="11" fill="url(#brandGold)"/><rect x="1.75" y="1.75" width="36.5" height="36.5" rx="10.25" fill="none" stroke="#FFFDF9" stroke-opacity=".45" stroke-width="1"/><path d="M19.5 7.5l2.9 6.6 6.6 2.9-6.6 2.9-2.9 6.6-2.9-6.6-6.6-2.9 6.6-2.9z" fill="#1E1A16"/><circle cx="28.5" cy="28.5" r="3.4" fill="#FFF7E6"/></svg>
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="brandGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C66BF"/><stop offset=".55" stop-color="#7A54AE"/><stop offset="1" stop-color="#5B3888"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="11" fill="url(#brandGold)"/><rect x="1.75" y="1.75" width="36.5" height="36.5" rx="10.25" fill="none" stroke="#FFFDF9" stroke-opacity=".42" stroke-width="1"/><path d="M19.5 7.5l2.9 6.6 6.6 2.9-6.6 2.9-2.9 6.6-2.9-6.6-6.6-2.9 6.6-2.9z" fill="#FFF6E2"/><circle cx="28.5" cy="28.5" r="3.4" fill="#F3D183"/></svg>
       <span class="brand-text">
         <span class="brand-name">Daily Finds <em>Picks</em></span>
         <span class="brand-sub">Curated Edit</span>
