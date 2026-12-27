@@ -14,7 +14,7 @@ Static site (GitHub Pages), no build step, no backend.
 
 - `index.html` — the whole page (HTML + CSS + vanilla JS; cards render `photo` from `products.json`, with the original SVG illustrations kept as a no-photo fallback; loads `products.json` at runtime)
 - `products.json` — today's catalog (the **only** file a daily automation round needs to overwrite; every item carries `photo` + `photo_credit`)
-- `images/` — 120 local 600×600 WebP editorial photos (`dfp-{asin}.webp`, 60 K-Beauty + 60 global), `photos.json` (ASIN → photo map + category fallbacks used by `build_products.py`) and `CREDITS.json` (Unsplash photo pages / photographers)
+- `images/` — 120 local 600×600 WebP editorial photos (`dfp-{asin}.webp`, 60 K-Beauty + 60 global), `photos.json` (ASIN → photo map + category fallbacks used by `build_products.py`) and `CREDITS.json` (Unsplash photo pages / photographers). **Photo rule (v6.2, 2026-12-27): bright, fresh white / pastel pink / ivory / gold studio still-life photos only — no dark backgrounds, no face close-ups, no cracked masks or skin-trouble / pore close-ups, nothing unpleasant; every new photo is checked on a contact sheet before it ships.**
 - `og-image.png` — 1200×630 social card (regenerate with `scripts/make_og.py`)
 - `favicon.svg`, `robots.txt`, `sitemap.xml`, `.nojekyll`
 
