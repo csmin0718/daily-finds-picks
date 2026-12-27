@@ -15,6 +15,9 @@ Guarantees enforced here (the script exits non-zero if any check fails):
   * ALL price fields (price_shown_usd, price_note) are stripped — the page never shows a
     fixed price (Amazon Associates policy: refer shoppers to Amazon for current price)
   * no other tracking id (formdwire-20 etc.) and no Books category may appear
+  * cosmetics always come first (v6.1): every K-Beauty / Luxury Beauty item ranks above every
+    non-beauty item in the "All" view, and the first 1-2 rows (4 mobile / 8 desktop cards) are
+    K-Beauty bestsellers (see hero_order())
 """
 import argparse
 import datetime as dt
@@ -31,13 +34,16 @@ HERO = pathlib.Path(__file__).resolve().parent.parent
 OUT = HERO / "products.json"
 PHOTO_MAP = HERO / "images" / "photos.json"
 
-# --- hero ordering: best-selling + high-commission items always first -------------
-# The first 1-2 rows of the hub (4 cards on a 390px phone, 8 cards on a 4-column
-# desktop) alternate 50:50 between the top K-Beauty bestsellers and the top
-# high-commission global bestsellers (Luxury Beauty -> Kitchen -> Automotive first),
-# whatever order a new daily snapshot arrives in. The whole "All" view then keeps
-# alternating K-Beauty / global so the catalog stays ~50% K-Beauty everywhere.
+# --- hero ordering: cosmetics at the very top, always (v6.1) ------------------------
+# User rule (2026-12-27): "화장품 최상단에 무조건 위치시켜 / 앞으로 계속". Every daily
+# rebuild, whatever order a new snapshot arrives in, the "All" view must open with the
+# whole beauty block (K-Beauty + Luxury Beauty, 68 of today's 120 items) before the first
+# non-beauty item, and the first 1-2 rows (4 cards on a 390px phone, 8 cards on a
+# 4-column desktop) are the strongest K-Beauty bestsellers. Inside the beauty block the
+# remaining K-Beauty bestsellers and the Luxury Beauty top sellers alternate 1:1.
 K_BEAUTY = "K-Beauty"  # K-beauty share rule: 48-52% of the catalog (see validate())
+LUXURY_BEAUTY = "Luxury Beauty"
+BEAUTY_CATEGORIES = (K_BEAUTY, LUXURY_BEAUTY)  # cosmetics: always ranked above every other category
 K_BEAUTY_SHARE_RANGE = (0.48, 0.52)
 COMMISSION_RATES = {
     "K-Beauty": 0.03,  # Beauty & Personal Care standard rate (Korean skincare)
@@ -60,8 +66,9 @@ NEW_RELEASE_SOURCE_RATES = {
     "Home & Kitchen": 0.03,
     "Beauty & Personal Care": 0.03,
 }
-HERO_ROTATION = ("Luxury Beauty", "Kitchen & Dining", "Automotive")  # 10% / 4.5% / 4.5%
+HERO_ROTATION = ("Kitchen & Dining", "Automotive")  # non-beauty lead-ins: 4.5% / 4.5%
 HERO_SLOTS = 8  # desktop: 4 columns x 2 rows; mobile (390px, 2 cols): first 4 = 2 rows
+HERO_MOBILE_SLOTS = 4  # first row on a 390px phone — K-Beauty bestsellers only
 
 
 def hero_score(item: dict, src_item: dict) -> float:
@@ -84,18 +91,33 @@ def hero_score(item: dict, src_item: dict) -> float:
 
 
 def hero_order(items: list) -> list:
-    """Order items as a 50:50 K-Beauty / global zipper.
+    """Cosmetics-first order: the whole beauty block, then everything else.
 
-    * K-Beauty pool: strongest K-Beauty bestsellers first (hero_score, then rank).
-    * Global pool: first the strongest item of each top-commission category in
-      rotation order (Luxury Beauty -> Kitchen & Dining -> Automotive), then every
-      remaining item by hero_score.
-    * The two pools are interleaved one by one, so rows 1-2 of the "All" view
-      (4 cards on a 390px phone, 8 on a 4-column desktop) hold 4 K-Beauty + 4 global
-      picks and the rest of the grid keeps alternating K-Beauty / global.
+    * Slots 1-HERO_SLOTS (8 = 4 columns x 2 rows on desktop; the first 4 fill the first
+      row on a 390px phone): the strongest K-Beauty bestsellers (hero_score, then rank).
+    * Rest of the beauty block: the remaining K-Beauty bestsellers and the Luxury Beauty
+      top sellers alternate 1:1 (Luxury Beauty first — it is the highest-commission
+      beauty category, 10%), then any K-Beauty left over. Still 100% cosmetics.
+    * Only after every K-Beauty / Luxury Beauty item: the non-beauty items, led by the
+      strongest item of each HERO_ROTATION high-commission category (Kitchen & Dining
+      -> Automotive), then the rest by hero_score.
+    Nothing non-beauty can rank above a beauty item, whatever the snapshot order.
     """
-    k_pool = sorted([i for i in items if i.get("is_kbeauty")], key=lambda i: (-i["_hero"], i["rank"]))
-    g_items = [i for i in items if not i.get("is_kbeauty")]
+    beauty = [i for i in items if i["category"] in BEAUTY_CATEGORIES]
+    k_pool = sorted([i for i in beauty if i["category"] == K_BEAUTY], key=lambda i: (-i["_hero"], i["rank"]))
+    lux_pool = sorted([i for i in beauty if i["category"] != K_BEAUTY], key=lambda i: (-i["_hero"], i["rank"]))
+
+    # 1) K-Beauty shop window, 2) rest of the beauty block (Luxury Beauty <-> K-Beauty)
+    ordered = k_pool[:HERO_SLOTS]
+    rest_k = k_pool[HERO_SLOTS:]
+    for n in range(max(len(rest_k), len(lux_pool))):
+        if n < len(lux_pool):
+            ordered.append(lux_pool[n])
+        if n < len(rest_k):
+            ordered.append(rest_k[n])
+
+    # 3) non-beauty remainder only after the beauty block is exhausted
+    g_items = [i for i in items if i["category"] not in BEAUTY_CATEGORIES]
     g_pool, used = [], set()
     for cat in HERO_ROTATION:
         pool = sorted([i for i in g_items if i["category"] == cat], key=lambda i: (-i["_hero"], i["rank"]))
@@ -103,12 +125,7 @@ def hero_order(items: list) -> list:
             g_pool.append(pool[0])
             used.add(pool[0]["asin"])
     g_pool += sorted([i for i in g_items if i["asin"] not in used], key=lambda i: (-i["_hero"], i["rank"]))
-    ordered = []
-    for n in range(max(len(k_pool), len(g_pool))):
-        if n < len(k_pool):
-            ordered.append(k_pool[n])
-        if n < len(g_pool):
-            ordered.append(g_pool[n])
+    ordered += g_pool
     return ordered
 
 
@@ -304,14 +321,21 @@ def validate(out: dict) -> list:
     no_best = [i["asin"] for i in out["items"] if not i.get("best_for")]
     if no_best:
         errs.append(f"best_for missing: {no_best[:5]}")
-    # hero rows: first HERO_SLOTS cards alternate K-Beauty / global (50:50)
-    hero = sorted(out["items"], key=lambda i: i.get("sort_rank") or 0)[:HERO_SLOTS]
-    if len(hero) >= HERO_SLOTS:
-        flags = [bool(i.get("is_kbeauty")) for i in hero]
-        if sum(flags) * 2 != len(flags):
-            errs.append(f"hero slots not 50:50 K-Beauty: {flags}")
-        if any(flags[i] == flags[i - 1] for i in range(1, len(flags))):
-            errs.append(f"hero slots do not alternate: {flags}")
+    # --- cosmetics-first rule (v6.1): every K-Beauty / Luxury Beauty item ranks above
+    # every non-beauty item, and the first 1-2 rows are K-Beauty bestsellers ----------
+    ranked = sorted(out["items"], key=lambda i: i.get("sort_rank") or 0)
+    is_beauty = [i["category"] in BEAUTY_CATEGORIES for i in ranked]
+    n_beauty = sum(is_beauty)
+    if any(not b for b in is_beauty[:n_beauty]) or any(is_beauty[n_beauty:]):
+        first_non_beauty = next((n + 1 for n, b in enumerate(is_beauty) if not b), None)
+        beauty_after = [i["sort_rank"] for i, b in zip(ranked, is_beauty) if b and i["sort_rank"] > (first_non_beauty or 0)]
+        errs.append(f"non-beauty item ranked above beauty: first non-beauty at #{first_non_beauty}, beauty after it: {beauty_after[:5]}")
+    hero = ranked[:HERO_SLOTS]
+    if len(hero) >= HERO_SLOTS and not all(i["category"] in BEAUTY_CATEGORIES for i in hero):
+        errs.append(f"hero slots not all cosmetics: {[(i['sort_rank'], i['category']) for i in hero]}")
+    first_row = ranked[:HERO_MOBILE_SLOTS]
+    if len(first_row) >= HERO_MOBILE_SLOTS and not all(i["category"] == K_BEAUTY for i in first_row):
+        errs.append(f"first mobile row not all K-Beauty: {[(i['sort_rank'], i['category']) for i in first_row]}")
     return errs
 
 
@@ -343,7 +367,9 @@ def main() -> int:
         pathlib.Path(args.out).write_text(payload, encoding="utf-8")
         print(f"wrote {args.out} ({len(payload):,} bytes)")
     print(f"items={out['count']} categories={out['counts_by_category']} roundup={len(out['roundup'])} updated={out['updated_label']}")
-    print(f"K-Beauty={out['kbeauty_count']}/{out['count']} ({out['kbeauty_share']*100:.1f}%) · hero8={[(i['category'], i['brand']) for i in sorted(out['items'], key=lambda x: x['sort_rank'])[:8]]}")
+    ranked = sorted(out['items'], key=lambda x: x['sort_rank'])
+    beauty_n = sum(1 for i in ranked if i['category'] in BEAUTY_CATEGORIES)
+    print(f"K-Beauty={out['kbeauty_count']}/{out['count']} ({out['kbeauty_share']*100:.1f}%) · beauty block=1-{beauty_n} (K-Beauty+Luxury Beauty) · hero8={[(i['category'], i['brand']) for i in ranked[:8]]}")
     print(f"tag={ASSOCIATE_TAG} on {out['count']}/{out['count']} links · price keys: 0 · banned tags: 0")
     return 0
 
