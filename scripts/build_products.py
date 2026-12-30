@@ -79,6 +79,8 @@ def hero_score(item: dict, src_item: dict) -> float:
     score = rate * strength * (rating / 4.5)
     if item.get("first_post_top5"):
         score *= 1.03  # today's featured Top 5 stay in the shop window
+    if item.get("new_today"):
+        score *= 1.35  # v8 (2026-12-31): today's newly added Amazon bestsellers lead the hero row
     return score
 
 
@@ -169,6 +171,7 @@ def build(src: dict) -> dict:
             "highlight_en": it.get("highlight_en", ""),
             "best_for": it.get("best_for") or "",
             "first_post_top5": bool(it.get("first_post_top5", False)),
+            "new_today": bool(it.get("new_today", False)),
             "verified_product_page": bool(it.get("verified_product_page", True)),
         }
         item["_hero"] = round(hero_score(item, it), 6)

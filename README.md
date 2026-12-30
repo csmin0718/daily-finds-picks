@@ -5,11 +5,12 @@
 A 100% English, mobile-first shopping hub for **women's beauty** that curates the **Amazon Best Sellers**
 into a bright boutique-style shop grid. **v7 rule (2026-12-27): 100% women's beauty only** — every
 non-beauty category (kitchen, automotive, clothing, office, home, electronics, sports) and every men's
-grooming / shaving item was removed. Today's catalog is **104 verified picks in three women's-beauty
-tabs**: `K-Beauty` (60 Korean skincare & makeup bestsellers — first tab, top of the grid), `Beauty Tools
-& Devices` (36 women's tools & devices — medicube AGE-R devices, LED masks, gua sha & rollers, makeup
-brushes & sponges, hair tools, silk accessories, nail & foot care, lighted vanity mirror) and
-`Luxury Beauty` (8). K-Beauty is 57.7% of the catalog. In the "All" grid the first 8 slots (4 mobile /
+grooming / shaving item was removed. Today's catalog (2026-12-31 full refresh: 34 new Amazon bestsellers
+added, 18 stale picks replaced) is **120 verified picks in three women's-beauty tabs**: `K-Beauty` (68 Korean
+skincare & makeup bestsellers — first tab, top of the grid), `Beauty Tools & Devices` (38 women's tools &
+devices — hair dryers & thermal brushes, dermaplane razors, makeup brushes & sponges, satin bonnets, LED
+devices, gua sha & rollers, nail & foot care, lighted vanity mirror) and `Luxury Beauty` (14). K-Beauty is
+56.7% of the catalog. In the "All" grid the first 8 slots (4 mobile /
 8 desktop cards) are the strongest K-Beauty bestsellers, then the three women's-beauty shelves take
 turns 1:1. `build_products.py` refuses to build if any non-beauty category or men's / grooming keyword
 appears, if K-Beauty drops outside 55–66%, or if the K-Beauty-first tab order breaks. Static site
@@ -17,7 +18,7 @@ appears, if K-Beauty drops outside 55–66%, or if the K-Beauty-first tab order 
 
 - `index.html` — the whole page (HTML + CSS + vanilla JS; cards render `photo` from `products.json`, with the original SVG illustrations kept as a no-photo fallback; loads `products.json` at runtime)
 - `products.json` — today's catalog (the **only** file a daily automation round needs to overwrite; every item carries `photo` + `photo_credit`)
-- `images/` — 104 local 600×600 WebP editorial photos (`dfp-{asin}.webp`, 60 K-Beauty + 36 Beauty Tools & Devices + 8 Luxury Beauty), `photos.json` (ASIN → photo map + category fallbacks used by `build_products.py`) and `CREDITS.json` (Unsplash photo pages / photographers). **Photo rule (v6.2, 2026-12-27): bright, fresh white / pastel pink / ivory / gold studio still-life photos only — no dark backgrounds, no face close-ups, no cracked masks or skin-trouble / pore close-ups, nothing unpleasant; every new photo is checked on a contact sheet before it ships.**
+- `images/` — 120 local 600×600 WebP editorial photos (`dfp-{asin}.webp`, 68 K-Beauty + 38 Beauty Tools & Devices + 14 Luxury Beauty), `photos.json` (ASIN → photo map + category fallbacks used by `build_products.py`) and `CREDITS.json` (Unsplash photo pages / photographers). **Photo rule (v6.2, 2026-12-27): bright, fresh white / pastel pink / ivory / gold studio still-life photos only — no dark backgrounds, no face close-ups, no cracked masks or skin-trouble / pore close-ups, nothing unpleasant; every new photo is checked on a contact sheet before it ships.**
 - `og-image.png` — 1200×630 social card (regenerate with `scripts/make_og.py`)
 - **v7 CTA colour:** every `Check price on Amazon →` button uses Oriental Blue (`#1E557B → #143F5E`, hover `#12364F`, white text); the pastel-purple header (`e0090fa`) is unchanged.
 - **v7.1 editorial card overlay (2026-12-27):** every card photo carries a luxury serif **editorial band** at the top (`K-Beauty Edit` · `Beauty Tools Edit` · `Luxury Beauty Edit`, plus the brand in small caps) and an **Editor’s Score** pill at bottom-left — 10 stars, `9.0` or `9.5`, always labelled `EDITOR’S SCORE` (curated editorial ranking from bestseller demand / category rank; never presented as an Amazon customer rating). The legend under the grid heading and the footer both state: *Scores reflect curated editorial ranking based on bestseller demand, not verified customer review averages.* The Amazon rating row below each product name stays the snapshot customer rating.
