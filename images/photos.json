@@ -1,5 +1,5 @@
 {
- "note": "ASIN -> local photo map used by scripts/build_products.py (v7: 100% women's K-Beauty 60 + Beauty Tools & Devices 36 + Luxury Beauty 8).",
+ "note": "ASIN -> local photo map used by scripts/build_products.py (v7: 100% women's K-Beauty 60 + Beauty Tools & Devices 36 + Luxury Beauty 8; 2026-12-31: 12 mismatched photos replaced with bright unbranded still-lifes).",
  "by_asin": {
   "B09V7Z4TJG": {
    "file": "dfp-b09v7z4tjg.webp",
@@ -128,8 +128,8 @@
   },
   "B0CCJ3SRB9": {
    "file": "dfp-b0ccj3srb9.webp",
-   "page": "https://unsplash.com/photos/fDfThjcd4s4",
-   "photographer": "@frontrowsociety_net"
+   "page": "https://unsplash.com/photos/FoUETBpb6mY",
+   "photographer": "@agenlaku"
   },
   "B09LCMQM44": {
    "file": "dfp-b09lcmqm44.webp",
@@ -168,13 +168,13 @@
   },
   "B0DJPB7H94": {
    "file": "dfp-b0djpb7h94.webp",
-   "page": "https://unsplash.com/photos/6EsxYnFnP34",
-   "photographer": "@luandmario"
+   "page": "https://unsplash.com/photos/kx7w1ctU3Nc",
+   "photographer": "@ornarin"
   },
   "B08ZXVVY8M": {
    "file": "dfp-b08zxvvy8m.webp",
-   "page": "https://unsplash.com/photos/5bPAkTyPj7E",
-   "photographer": "@luandmario"
+   "page": "https://unsplash.com/photos/gtxxkGEoaBM",
+   "photographer": "@msulyman"
   },
   "B09C1LW874": {
    "file": "dfp-b09c1lw874.webp",
@@ -188,8 +188,8 @@
   },
   "B0G38FGSKL": {
    "file": "dfp-b0g38fgskl.webp",
-   "page": "https://unsplash.com/photos/nVpft7ynbmk",
-   "photographer": "@stacysuxx"
+   "page": "https://unsplash.com/photos/W71jxsXrwyQ",
+   "photographer": "@msbirgith"
   },
   "B09YDCCJBJ": {
    "file": "dfp-b09ydccjbj.webp",
@@ -198,8 +198,8 @@
   },
   "B010FOFSH0": {
    "file": "dfp-b010fofsh0.webp",
-   "page": "https://unsplash.com/photos/5YY",
-   "photographer": "@pokoskincare"
+   "page": "https://unsplash.com/photos/hjNVMbblw5Q",
+   "photographer": "@natinati"
   },
   "B0DLKGLBPG": {
    "file": "dfp-b0dlkglbpg.webp",
@@ -223,8 +223,8 @@
   },
   "B0FQBL8S3K": {
    "file": "dfp-b0fqbl8s3k.webp",
-   "page": "https://unsplash.com/photos/lHjr4nmDiQM",
-   "photographer": "@mansiyadav0308"
+   "page": "https://unsplash.com/photos/5fDMpNI3Cl4",
+   "photographer": null
   },
   "B07WZ2YTDP": {
    "file": "dfp-b07wz2ytdp.webp",
@@ -283,8 +283,8 @@
   },
   "B0GXJSNT3K": {
    "file": "dfp-b0gxjsnt3k.webp",
-   "page": "https://unsplash.com/photos/1r0U0mcrsUo",
-   "photographer": "@msbirgith"
+   "page": "https://unsplash.com/photos/VRnf9ErHwUE",
+   "photographer": "@eve__3d"
   },
   "B00BETY3EU": {
    "file": "dfp-b00bety3eu.webp",
@@ -293,8 +293,8 @@
   },
   "B0GFCM7SYH": {
    "file": "dfp-b0gfcm7syh.webp",
-   "page": "https://unsplash.com/photos/lZqeFwqlTLA",
-   "photographer": "@plantadea"
+   "page": "https://unsplash.com/photos/zDBGwtbtLOA",
+   "photographer": "@leannacushman"
   },
   "B0GD2MX57V": {
    "file": "dfp-b0gd2mx57v.webp",
@@ -318,8 +318,8 @@
   },
   "B0787GLBMV": {
    "file": "dfp-b0787glbmv.webp",
-   "page": "https://unsplash.com/photos/3gKTLEjffd4",
-   "photographer": "@melpoole"
+   "page": "https://unsplash.com/photos/D4p-eJcnNpQ",
+   "photographer": "@ava_kum"
   },
   "B07MH1KHJ2": {
    "file": "dfp-b07mh1khj2.webp",
@@ -488,8 +488,8 @@
   },
   "B0FN3KHNWC": {
    "file": "dfp-b0fn3khnwc.webp",
-   "page": "https://unsplash.com/photos/iexrtpiWLEw",
-   "photographer": "@pokoskincare"
+   "page": "https://unsplash.com/photos/2ImznJemBvk",
+   "photographer": "@bharath9110"
   },
   "B0C7935G9F": {
    "file": "dfp-b0c7935g9f.webp",
@@ -498,8 +498,8 @@
   },
   "B0FPYD1S7Z": {
    "file": "dfp-b0fpyd1s7z.webp",
-   "page": "https://unsplash.com/photos/TZBLq6MDfxc",
-   "photographer": "@harpersunday"
+   "page": "https://unsplash.com/photos/NNcQPOxjJcE",
+   "photographer": "@mrsagartech"
   },
   "B0HKTTSP9J": {
    "file": "dfp-b0hkttsp9j.webp",
@@ -508,8 +508,8 @@
   },
   "B0GR1BFYLS": {
    "file": "dfp-b0gr1bfyls.webp",
-   "page": "https://unsplash.com/photos/0sHorINihAI",
-   "photographer": "@beautinow_niche_perfume"
+   "page": "https://unsplash.com/photos/SAkH8y_1cBU",
+   "photographer": "@marcc"
   },
   "B0FPXVTNFX": {
    "file": "dfp-b0fpxvtnfx.webp",
