@@ -85,6 +85,7 @@ h1,h2,h3,p{margin:0}
 .cat-k-beauty{--c:#C14E7E; --halo:#FBE8F1; --halo2:#FEF6FA}
 .cat-beauty-tools-and-devices{--c:#7A5EA8; --halo:#F1ECFA; --halo2:#FAF8FF}
 .cat-luxury-beauty{--c:#B84A6C; --halo:#FBE9EF; --halo2:#FEF7F9}
+.cat-women-s-beauty{--c:#C96F4A; --halo:#FDEEE6; --halo2:#FFF8F3}
 
 /* ---------- pastel purple (lavender) luxury header ---------- */
 .site-head{
@@ -477,7 +478,7 @@ h1,h2,h3,p{margin:0}
         </div>
         <h1 id="hero-title">Women’s beauty bestsellers, <em>chosen with care.</em></h1>
         <p class="hero-sub">Curated Women’s K-Beauty &amp; Beauty Tools — Korean skincare and makeup bestsellers, beauty tools and devices, and luxury beauty, all for women. Every product page verified, every pick linked straight to Amazon. No prices quoted here: tap any card to see today’s price on Amazon.</p>
-        <p class="hero-inline" id="hero-inline">120 verified picks · 3 categories · Updated Jan 1</p>
+        <p class="hero-inline" id="hero-inline">120 verified picks · 4 categories · Updated Jan 2</p>
       </div>
       <ul class="hero-stats" aria-label="Today’s snapshot">
         <li><b id="stat-count">120</b><span>verified picks</span></li>
@@ -558,7 +559,7 @@ h1,h2,h3,p{margin:0}
   <div class="wrap">
     <p class="foot-brand">Daily Finds <em>Picks</em></p>
     <p class="foot-note">Daily Finds Picks is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. <span class="disc">As an Amazon Associate I earn from qualifying purchases.</span></p>
-    <p class="foot-note">Prices, ranks, ratings and review counts change frequently. Nothing on this page is a quoted price — use the “Check price on Amazon” button on any card to see today’s price and availability on Amazon. Snapshot captured <span id="foot-updated">Jan 1, 2027 · 08:31 KST</span>. Lifestyle photos are representative editorial images from Unsplash (free commercial license) — they are not official product photographs. Official product images sync via the Amazon Creators API upon eligibility. Product names and trademarks belong to their respective owners. Photo credits: <a href="images/CREDITS.json" style="color:inherit; text-decoration:underline">images/CREDITS.json</a>.</p>
+    <p class="foot-note">Prices, ranks, ratings and review counts change frequently. Nothing on this page is a quoted price — use the “Check price on Amazon” button on any card to see today’s price and availability on Amazon. Snapshot captured <span id="foot-updated">Jan 2, 2027 · 08:31 KST</span>. Lifestyle photos are representative editorial images from Unsplash (free commercial license) — they are not official product photographs. Official product images sync via the Amazon Creators API upon eligibility. Product names and trademarks belong to their respective owners. Photo credits: <a href="images/CREDITS.json" style="color:inherit; text-decoration:underline">images/CREDITS.json</a>.</p>
     <p class="foot-note">Editor’s Scores (9.0–9.5 out of 10) reflect curated editorial ranking based on bestseller demand and category rank, not verified customer review averages. The customer rating shown under each product name is the Amazon rating captured in today’s snapshot.</p>
     <p class="foot-note">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Daily Finds Picks is an independent affiliate site and is not Amazon.com.</p>
     <nav class="foot-links" aria-label="Footer">
@@ -1958,6 +1959,7 @@ var ART = G;
     if (it.category === 'K-Beauty') return 'K-Beauty Edit';
     if (it.category === 'Luxury Beauty') return 'Luxury Beauty Edit';
     if (it.category === 'Beauty Tools & Devices') return 'Beauty Tools Edit';
+    if (it.category === "Women's Beauty") return "Women's Beauty Edit";
     return 'Curated Edit';
   }
 
